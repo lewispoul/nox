@@ -1,0 +1,38 @@
+{
+  "feature_version": "maccs167-rdkit15-v1",
+  "metrics": {
+    "dcm_methanol": {
+      "holdout_compounds": 58,
+      "mae": 0.0886,
+      "r2": 0.73744,
+      "rmse": 0.13701,
+      "rows": 2051,
+      "unique_compounds": 304
+    },
+    "hexane_diethyl_ether": {
+      "holdout_compounds": 65,
+      "mae": 0.105,
+      "r2": 0.819,
+      "rmse": 0.16776,
+      "rows": 877,
+      "unique_compounds": 335
+    },
+    "hexane_ethyl_acetate": {
+      "holdout_compounds": 57,
+      "mae": 0.06767,
+      "r2": 0.92155,
+      "rmse": 0.10036,
+      "rows": 2316,
+      "unique_compounds": 301
+    }
+  },
+  "model_version": "nox-tlc-rf-1.0.0",
+  "source": {
+    "dataset": "TLC_dataset.xlsx",
+    "license": "Apache-2.0",
+    "paper": "https://doi.org/10.1016/j.chempr.2022.08.008",
+    "repository": "https://github.com/woshixuhao/Discovery_of_column_chromatography",
+    "source_commit": "b5cdde0e6af071e522338741b03139b7a8115782",
+    "validation": "20% grouped holdout by canonical molecule; final runtime model refit on all rows"
+  }
+}

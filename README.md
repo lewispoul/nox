@@ -9,6 +9,7 @@ NOX API combines secure Python/shell execution with advanced AI agent capabiliti
 **Key Features:**
 - 🤖 **NOX Agent**: Autonomous coding system with file operations and LLM integration
 - ⚗️ **XTB Integration**: Quantum chemistry computation workflows with JSON parsing
+- 🧪 **Chromatography Scouting**: Structure-based normal-phase TLC retention and eluent ranking with uncertainty and experimental recalibration
 - 🔒 **Secure Execution**: Sandboxed environment with comprehensive safety guardrails
 - 📊 **Job Management**: Asynchronous task processing with state tracking
 - 🔑 **OAuth2 + IAM**: Advanced authentication and role-based access control
@@ -41,15 +42,31 @@ cd nox
 # Install dependencies
 pip install -r requirements.txt
 
-# Run the API
-python -m uvicorn nox_api:app --host 0.0.0.0 --port 8080
+# Run the private local API
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8080
 ```
+
+### Local Chemistry Hub
+
+The unified repository includes the Windows/local-browser interface in
+[`apps/chemistry-hub`](./apps/chemistry-hub). After installing the Python and
+Node dependencies and building the interface, double-click
+`Open Chemistry Hub.cmd` at the repository root. The launcher starts both the
+Nox API and Chemistry Hub from this repository; it does not require OpenClaw or
+the former WSL checkout.
+
+### Chromatography endpoint
+
+`POST /predict/chromatography/v1` accepts two to eight named SMILES structures, a target index, an optional target Rf window, and optional measured TLC points. It returns ranked hexanes/ethyl acetate, DCM/methanol, and hexanes/diethyl ether scouting conditions for normal-phase silica.
+
+The model reports holdout error, nearest-training-structure similarity, prediction uncertainty, and limitations. Treat the result as a first-TLC recommendation, not as a validated purification method. The Apache-2.0 dataset source and model provenance are recorded in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
 
 ## 🎯 Architecture
 
 - **`/api`** - FastAPI application with REST endpoints
 - **`/agent`** - NOX Agent system with autonomous coding capabilities  
 - **`/nox`** - Core computation modules (XTB, parsers, runners)
+- **`/apps/chemistry-hub`** - Local Nox interface, reaction editor, calculators, solvent references, and chromatography workflow
 - **`/tests`** - Comprehensive test suite with async testing
 - **`/docs`** - Complete documentation library (91+ files)
 - **`/docs-interactive`** - Interactive documentation website (Next.js)

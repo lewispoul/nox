@@ -9,6 +9,9 @@ venv/
 
 # Testing and CI artifacts
 .pytest_cache/
+.pytest_verify*/
+pytest-cache-files-*/
+.tmp/
 .coverage
 htmlcov/
 coverage.xml

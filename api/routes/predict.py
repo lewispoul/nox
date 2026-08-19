@@ -32,14 +32,12 @@ async def predict_cj(body: CJRequest) -> Dict[str, Any]:
 
 @router.post("/predict/vod")
 async def predict_vod(body: VoDRequest) -> Dict[str, Any]:
-    """Compute VoD via Kamlet–Jacobs, Keshavarz, and a simple ML baseline.
+    """Compute VoD with the Kamlet-Jacobs empirical correlation.
 
     Body may contain inputs for KJ:
       - rho_g_cc, N, M, Q_cal_g
-    For Keshavarz-style:
-      - rho_g_cc, OB (oxygen balance, percent), optional Q_MJ_kg
-    For ML baseline:
-      - arbitrary features {rho_g_cc, Q_MJ_kg, OB, N, M}
+    Legacy illustrative baselines are hidden unless the request explicitly sets
+    ``include_unvalidated_baselines=true``. They are not scientific predictions.
     """
     body_dict = body.model_dump(exclude_none=True)
     out: Dict[str, Any] = {"models": {}}
@@ -52,26 +50,48 @@ async def predict_vod(body: VoDRequest) -> Dict[str, Any]:
             float(body_dict["M"]),
             float(body_dict["Q_cal_g"]),
         )
-        out["models"]["kamlet_jacobs"] = {"VoD_km_s": d}
+        out["models"]["kamlet_jacobs"] = {
+            "VoD_km_s": d,
+            "status": "empirical_literature_correlation",
+            "applicability": (
+                "Developed for CHNO explosives at loading densities above "
+                "approximately 1 g/cm3; verify product assumptions and inputs."
+            ),
+        }
 
-    # Keshavarz
-    if all(k in body_dict for k in ("rho_g_cc", "OB")):
+    include_unvalidated = body.include_unvalidated_baselines
+
+    # Backward-compatible illustrative values, explicitly gated and labelled.
+    if include_unvalidated and all(k in body_dict for k in ("rho_g_cc", "OB")):
         d2 = keshavarz_vod_kms(
             float(body_dict["rho_g_cc"]),
             float(body_dict["OB"]),
             float(body_dict.get("Q_MJ_kg", 0.0)),
         )
-        out["models"]["keshavarz"] = {"VoD_km_s": d2}
+        out["models"]["legacy_linear_placeholder"] = {
+            "VoD_km_s": d2,
+            "status": "unvalidated_placeholder",
+            "warning": "Illustrative coefficients only; do not use for decisions.",
+        }
+
+    if include_unvalidated:
+        d3 = simple_ml_vod_kms(
+            {
+                k: float(v)
+                for k, v in body_dict.items()
+                if k != "include_unvalidated_baselines" and isinstance(v, (int, float))
+            }
+        )
+        out["models"]["legacy_ml_placeholder"] = {
+            "VoD_km_s": d3,
+            "status": "unvalidated_placeholder",
+            "warning": "Fixed weights were not fitted to a documented dataset.",
+        }
 
     if not out["models"]:
         raise HTTPException(
             422,
-            "Provide inputs for KJ (rho_g_cc,N,M,Q_cal_g) and/or Keshavarz (rho_g_cc,OB).",
+            "Provide positive inputs for Kamlet-Jacobs (rho_g_cc, N, M, Q_cal_g). "
+            "Legacy placeholders require include_unvalidated_baselines=true.",
         )
-
-    # Simple ML
-    d3 = simple_ml_vod_kms(
-        {k: float(v) for k, v in body_dict.items() if isinstance(v, (int, float))}
-    )
-    out["models"]["ml_baseline"] = {"VoD_km_s": d3}
     return out
