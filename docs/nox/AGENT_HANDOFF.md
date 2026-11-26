@@ -1,3 +1,8 @@
+> Current workspace policy (25 November 2026): use `C:\Users\pouli\source\nox`
+> or `/mnt/c/Users/pouli/source/nox`. Read the root `AGENTS.md` and
+> `docs/nox/CONSOLIDATION_2026-11-25.md` first. The handoff below is historical;
+> its branch and worktree instructions do not replace the owner's single-folder policy.
+
 # NOx — reprise par une autre session d'agent
 
 Date : 19 novembre 2026 (America/Toronto).

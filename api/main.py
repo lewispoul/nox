@@ -3,8 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routes import agent, engines, jobs, library, predict
-
+from api.routes import agent, engines, jobs, predict
 
 app = FastAPI(title="Nox API", version="0.2.0")
 
@@ -38,4 +37,7 @@ if os.getenv("NOX_ENABLE_CHROMATOGRAPHY", "1").lower() not in ("0", "false", "no
     app.include_router(chromatography.router)
 app.include_router(agent.router)
 app.include_router(engines.router)
-app.include_router(library.router)
+if os.getenv("NOX_ENABLE_LIBRARY", "1").lower() not in ("0", "false", "no"):
+    from api.routes import library
+
+    app.include_router(library.router)

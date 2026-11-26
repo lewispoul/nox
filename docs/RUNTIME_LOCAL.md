@@ -28,6 +28,7 @@ its healthcheck, Redis credentials, worker wiring and scientific dependencies.
 |---|---|---|
 | `JOBS_FORCE_LOCAL=1`, `true` or `yes` | Process memory | Local thread, even if `REDIS_URL` is set |
 | No force-local override and no `REDIS_URL` | Process memory | Local thread |
+| Local dispatch with `NOX_JOBS_STORE=sqlite` | SQLite at `NOX_STATE_DB` | Local thread; completed jobs survive restart |
 | No force-local override and `REDIS_URL` set | Redis | Dramatiq worker |
 
 An explicit `JOBS_FORCE_LOCAL=false` overrides the settings object's force-local
@@ -72,7 +73,7 @@ the lock changes. Override `NOX_LOCAL_VENV` to choose a different environment;
 `NOX_LOCAL_PYTHON` selects the Python 3.12 executable used to create it.
 The environment version is checked on each launch. No system service is installed.
 
-The launcher sets `NOX_ENABLE_CHROMATOGRAPHY=0`, `IAM_USE_REMOTE=false` and an
+The launcher sets `NOX_ENABLE_CHROMATOGRAPHY=0`, `NOX_ENABLE_LIBRARY=0`, `IAM_USE_REMOTE=false` and an
 explicit local/broker choice. Direct `api.main:app` startup retains chromatography
 by default; set `NOX_ENABLE_CHROMATOGRAPHY=0` to disable its routes and imports.
 The minimal lock does not provide xTB/Psi4 executables or a scientific validation.
@@ -94,5 +95,5 @@ are follow-up work. These checks do not establish exactly-once delivery.
 From Windows PowerShell for this checkout:
 
 ```powershell
-wsl --cd /home/pouli/dev/repos/nox bash scripts/run_local.sh
+wsl --cd /mnt/c/Users/pouli/source/nox bash scripts/run_local.sh
 ```

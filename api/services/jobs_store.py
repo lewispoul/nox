@@ -239,7 +239,12 @@ def get_store():
     global _store_singleton, _store_config
     redis_url = get_job_redis_url()
     local_backend = os.getenv("NOX_JOBS_STORE", "").strip().lower()
-    config = (redis_url, os.getenv("JOBS_PREFIX", "jobs:"), local_backend, os.getenv("NOX_STATE_DB"))
+    config = (
+        redis_url,
+        os.getenv("JOBS_PREFIX", "jobs:"),
+        local_backend,
+        os.getenv("NOX_STATE_DB"),
+    )
     with _store_lock:
         if _store_singleton is None or _store_config != config:
             if redis_url:

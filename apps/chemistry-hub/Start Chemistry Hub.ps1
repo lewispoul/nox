@@ -43,7 +43,8 @@ function Test-NativeNoxRuntime {
   $probeError = Join-Path $RunDirectory "native-runtime-probe.error.log"
   $probe = Start-Process `
     -FilePath $NoxPython `
-    -ArgumentList @("-c", "from rdkit import Chem; import fastapi, uvicorn") `
+    -ArgumentList @('-c', '"import api.main, uvicorn"') `
+    -WorkingDirectory $NoxRepository `
     -Wait `
     -PassThru `
     -WindowStyle Hidden `

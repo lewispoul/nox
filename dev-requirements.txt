@@ -1,25 +1,2 @@
-# Nox API - Development Dependencies
-# Testing, linting, and development tools
-
-# Testing framework
-pytest==9.2.0
-pytest-asyncio==1.5.0
-pytest-cov==7.1.0
-httpx==0.28.1
-fakeredis==2.41.0
-
-# Code quality and linting
-black==26.10.1
-isort==9.0.2
-flake8==7.5.0
-
-# Security scanning
-safety==3.8.1
-bandit==1.9.4
-
-# Development utilities
-pyyaml==6.0.4
-rich==15.0.0
-
-# AI integration for agent
-openai==3.59.0
+# Compatibility entry point for the consolidated developer tools.
+-r requirements-dev.txt

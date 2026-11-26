@@ -31,4 +31,4 @@ fi
 cd "$nox_root"
 export NOX_JOBS_STORE="sqlite"
 export NOX_STATE_DB="$nox_root/.nox-data/chemistry_hub.sqlite3"
-exec "$venv/bin/python" -m uvicorn api.main:app --host 0.0.0.0 --port 8080
+exec "$venv/bin/python" -m uvicorn api.main:app --host 127.0.0.1 --port 8080

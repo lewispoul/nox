@@ -26,6 +26,7 @@ def environment(redis_url=None):
         JOBS_FORCE_LOCAL="0" if redis_url else "1",
         IAM_USE_REMOTE="false",
         NOX_ENABLE_CHROMATOGRAPHY="0",
+        NOX_ENABLE_LIBRARY="0",
         PYTHONDONTWRITEBYTECODE="1",
     )
     env.pop("IAM_BASE_URL", None)
