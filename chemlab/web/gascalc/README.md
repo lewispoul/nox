@@ -65,3 +65,38 @@ pression résiduelle. Les limites et règles du profil inclus dans le patch
 ne constituent pas une vérification des caractéristiques du montage ni de la
 directive Kemitek citée. Les limites applicables et les données du procédé
 restent à confirmer avant utilisation.
+
+## Mode Parr rapide
+
+Le mode rapide est générique : eau pure par défaut, gaz de charge au choix,
+une seule valeur numérique à saisir (volume froid). Les valeurs initiales
+2 L, 25 °C, 325 °C et 1 900 psi représentent un exemple modifiable sous
+« Affiner ». Le calcul n’est pas un modèle de réaction chimique.
+
+L’eau utilise IAPWS SR1-86(1992) pour la densité et la pression de vapeur;
+la corrélation est aussi disponible dans la banque principale. Le tableau de
+l’eau de D4-050, section 3G (document utilisateur daté du 20 septembre 2023),
+a été transcrit séparément : ses pressions sont manométriques et ses facteurs
+de volume arrondis. La limite de charge combine 0,75 Vr à froid et 0,9 Vr/F.
+
+L’espace occupé par l’eau est estimé sans soustraire la masse évaporée;
+ce modèle conservateur de volume ne constitue pas un calcul d’équilibre
+multicomposant. Une quantité insuffisante pour conserver du liquide à chaud
+est rejetée. Le gaz libre suit PV = ZnRT; Z = 1 est l’approximation du mode
+rapide. Le choix du gaz change la conversion en masse, pas son facteur Z.
+Les gaz résiduels, les gaz produits/consommés, la dissolution et l’exothermie
+ne sont pas prédits. Un résultat au plafond ne garantit pas le respect de ce
+plafond réel, en particulier avec ces approximations.
+
+Pour un autre liquide, les facteurs 1,1 / 1,2 / 1,3 sont uniquement des scénarios
+exploratoires, jamais une plage validée de propriétés. Dans « Affiner », choisir
+deux densités, β ou un facteur documenté. La vapeur peut provenir de Stull/
+Poling/Perry, d’IAPWS pour l’eau, de ΔH + un point ou de deux points. Les
+références personnelles restent dans le stockage du navigateur, séparées de
+la banque publiée. Les estimations hors plage doivent être explicitement activées.
+
+Référence publique : https://srd.nist.gov/jpcrdreprint/1.555926.pdf
+
+Vérification supplémentaire : `node parr-estimates-tests.cjs`. Les copies des
+scripts `parr-estimates.js` et `parr-simple-ui.js` sont intégrées dans index.html
+pour conserver son fonctionnement autonome; les synchroniser lors d’une édition.

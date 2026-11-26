@@ -1,6 +1,6 @@
 {
   "date": "2026-11-20",
-  "points": 36,
+  "points": 39,
   "max_abs_deviation_percent": 1.5089766571530272,
   "scope": "Six common solvents, 25/40/55 C where domains overlap. External correlation comparison, not certified uncertainty or validation of all compounds.",
   "results": [
@@ -27,6 +27,16 @@
     {
       "cas": "7732-18-5",
       "name": "Water",
+      "model": "IAPWS-Saturation",
+      "temperature_C": 25,
+      "app_Pa": 3169.8244863139726,
+      "NIST_Pa": 3166.74874006291,
+      "deviation_percent": 0.09712631166947094,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
       "model": "Antoine",
       "temperature_C": 40,
       "app_Pa": 7403.4774552013105,
@@ -47,6 +57,16 @@
     {
       "cas": "7732-18-5",
       "name": "Water",
+      "model": "IAPWS-Saturation",
+      "temperature_C": 40,
+      "app_Pa": 7385.110474686081,
+      "NIST_Pa": 7378.131975350542,
+      "deviation_percent": 0.09458355256930506,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
       "model": "Antoine",
       "temperature_C": 55,
       "app_Pa": 15775.653971601534,
@@ -62,6 +82,16 @@
       "app_Pa": 15759.73282610162,
       "NIST_Pa": 15746.471947551749,
       "deviation_percent": 0.08421491870711506,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "IAPWS-Saturation",
+      "temperature_C": 55,
+      "app_Pa": 15762.84336743695,
+      "NIST_Pa": 15746.471947551749,
+      "deviation_percent": 0.10396881244085776,
       "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
     },
     {
