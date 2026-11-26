@@ -1,0 +1,74 @@
+{
+  "reference": "Stull, 1947, Industrial & Engineering Chemistry 39(4), printed page 519, ethanol row",
+  "doi": "10.1021/ie50448a022",
+  "date": "2026-11-20",
+  "points": 8,
+  "max_abs_deviation_C": 0.6510986257162585,
+  "note": "Historical tabulation compared with newer correlations. Regression threshold is not an uncertainty estimate.",
+  "results": [
+    {
+      "cas": "64-17-5",
+      "model": "Antoine",
+      "pressure_mmHg": 100,
+      "Stull_C": 34.9,
+      "calculated_C": 34.41693264434434,
+      "deviation_C": -0.48306735565565617
+    },
+    {
+      "cas": "64-17-5",
+      "model": "Antoine",
+      "pressure_mmHg": 200,
+      "Stull_C": 48.4,
+      "calculated_C": 47.93008553621962,
+      "deviation_C": -0.46991446378037693
+    },
+    {
+      "cas": "64-17-5",
+      "model": "Antoine",
+      "pressure_mmHg": 400,
+      "Stull_C": 63.5,
+      "calculated_C": 62.893512516846954,
+      "deviation_C": -0.606487483153046
+    },
+    {
+      "cas": "64-17-5",
+      "model": "Antoine",
+      "pressure_mmHg": 760,
+      "Stull_C": 78.4,
+      "calculated_C": 78.25657839187613,
+      "deviation_C": -0.14342160812387306
+    },
+    {
+      "cas": "64-17-5",
+      "model": "DIPPR 101",
+      "pressure_mmHg": 100,
+      "Stull_C": 34.9,
+      "calculated_C": 34.315268325648276,
+      "deviation_C": -0.5847316743517226
+    },
+    {
+      "cas": "64-17-5",
+      "model": "DIPPR 101",
+      "pressure_mmHg": 200,
+      "Stull_C": 48.4,
+      "calculated_C": 47.841271996495834,
+      "deviation_C": -0.5587280035041644
+    },
+    {
+      "cas": "64-17-5",
+      "model": "DIPPR 101",
+      "pressure_mmHg": 400,
+      "Stull_C": 63.5,
+      "calculated_C": 62.84890137428374,
+      "deviation_C": -0.6510986257162585
+    },
+    {
+      "cas": "64-17-5",
+      "model": "DIPPR 101",
+      "pressure_mmHg": 760,
+      "Stull_C": 78.4,
+      "calculated_C": 78.31033248849019,
+      "deviation_C": -0.08966751150981622
+    }
+  ]
+}

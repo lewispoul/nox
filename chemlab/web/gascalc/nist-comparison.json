@@ -1,0 +1,368 @@
+{
+  "date": "2026-11-20",
+  "points": 36,
+  "max_abs_deviation_percent": 1.5089766571530272,
+  "scope": "Six common solvents, 25/40/55 C where domains overlap. External correlation comparison, not certified uncertainty or validation of all compounds.",
+  "results": [
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "Antoine",
+      "temperature_C": 25,
+      "app_Pa": 3178.752869988344,
+      "NIST_Pa": 3166.74874006291,
+      "deviation_percent": 0.37906796246789387,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "DIPPR 101",
+      "temperature_C": 25,
+      "app_Pa": 3170.385774962783,
+      "NIST_Pa": 3166.74874006291,
+      "deviation_percent": 0.1148507569880941,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "Antoine",
+      "temperature_C": 40,
+      "app_Pa": 7403.4774552013105,
+      "NIST_Pa": 7378.131975350542,
+      "deviation_percent": 0.3435216384776618,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "DIPPR 101",
+      "temperature_C": 40,
+      "app_Pa": 7386.344324249044,
+      "NIST_Pa": 7378.131975350542,
+      "deviation_percent": 0.11130661427496413,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "Antoine",
+      "temperature_C": 55,
+      "app_Pa": 15775.653971601534,
+      "NIST_Pa": 15746.471947551749,
+      "deviation_percent": 0.1853242056187865,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "7732-18-5",
+      "name": "Water",
+      "model": "DIPPR 101",
+      "temperature_C": 55,
+      "app_Pa": 15759.73282610162,
+      "NIST_Pa": 15746.471947551749,
+      "deviation_percent": 0.08421491870711506,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "64-17-5",
+      "name": "Ethanol",
+      "model": "Antoine",
+      "temperature_C": 25,
+      "app_Pa": 7876.398435170375,
+      "NIST_Pa": 7885.104658693994,
+      "deviation_percent": -0.11041354427705485,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "64-17-5",
+      "name": "Ethanol",
+      "model": "DIPPR 101",
+      "temperature_C": 25,
+      "app_Pa": 7924.053488090312,
+      "NIST_Pa": 7885.104658693994,
+      "deviation_percent": 0.493954501331495,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "64-17-5",
+      "name": "Ethanol",
+      "model": "Antoine",
+      "temperature_C": 40,
+      "app_Pa": 17902.61677954269,
+      "NIST_Pa": 17891.907674631104,
+      "deviation_percent": 0.05985446105767345,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "64-17-5",
+      "name": "Ethanol",
+      "model": "DIPPR 101",
+      "temperature_C": 40,
+      "app_Pa": 17993.841791087067,
+      "NIST_Pa": 17891.907674631104,
+      "deviation_percent": 0.569721900591369,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "64-17-5",
+      "name": "Ethanol",
+      "model": "Antoine",
+      "temperature_C": 55,
+      "app_Pa": 37332.76894508515,
+      "NIST_Pa": 37276.31160971626,
+      "deviation_percent": 0.15145633495072808,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "64-17-5",
+      "name": "Ethanol",
+      "model": "DIPPR 101",
+      "temperature_C": 55,
+      "app_Pa": 37459.16286387721,
+      "NIST_Pa": 37276.31160971626,
+      "deviation_percent": 0.4905293637294639,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C64175&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-64-1",
+      "name": "Acetone",
+      "model": "Antoine",
+      "temperature_C": 25,
+      "app_Pa": 30779.173301058257,
+      "NIST_Pa": 30599.959368591455,
+      "deviation_percent": 0.5856672236328242,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-64-1",
+      "name": "Acetone",
+      "model": "DIPPR 101",
+      "temperature_C": 25,
+      "app_Pa": 30751.84527904395,
+      "NIST_Pa": 30599.959368591455,
+      "deviation_percent": 0.49635984356370955,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-64-1",
+      "name": "Acetone",
+      "model": "Antoine",
+      "temperature_C": 40,
+      "app_Pa": 56616.69384447755,
+      "NIST_Pa": 56186.59842692838,
+      "deviation_percent": 0.7654768745406715,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-64-1",
+      "name": "Acetone",
+      "model": "DIPPR 101",
+      "temperature_C": 40,
+      "app_Pa": 56498.16368713409,
+      "NIST_Pa": 56186.59842692838,
+      "deviation_percent": 0.5545188157473291,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-64-1",
+      "name": "Acetone",
+      "model": "Antoine",
+      "temperature_C": 55,
+      "app_Pa": 97629.09314881628,
+      "NIST_Pa": 96999.63950248457,
+      "deviation_percent": 0.6489236965830036,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-64-1",
+      "name": "Acetone",
+      "model": "DIPPR 101",
+      "temperature_C": 55,
+      "app_Pa": 97448.85712816037,
+      "NIST_Pa": 96999.63950248457,
+      "deviation_percent": 0.4631126754489623,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67641&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-56-1",
+      "name": "Methanol",
+      "model": "Antoine",
+      "temperature_C": 25,
+      "app_Pa": 16940.74755834477,
+      "NIST_Pa": 16938.450392599163,
+      "deviation_percent": 0.013561841209575043,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-56-1",
+      "name": "Methanol",
+      "model": "DIPPR 101",
+      "temperature_C": 25,
+      "app_Pa": 16825.750567754883,
+      "NIST_Pa": 16938.450392599163,
+      "deviation_percent": -0.6653490858497979,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-56-1",
+      "name": "Methanol",
+      "model": "Antoine",
+      "temperature_C": 40,
+      "app_Pa": 35443.13060957184,
+      "NIST_Pa": 35430.32840971522,
+      "deviation_percent": 0.036133449593167555,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-56-1",
+      "name": "Methanol",
+      "model": "DIPPR 101",
+      "temperature_C": 40,
+      "app_Pa": 35361.89147242542,
+      "NIST_Pa": 35430.32840971522,
+      "deviation_percent": -0.1931591954169809,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-56-1",
+      "name": "Methanol",
+      "model": "Antoine",
+      "temperature_C": 55,
+      "app_Pa": 68781.69693708784,
+      "NIST_Pa": 68745.5498886618,
+      "deviation_percent": 0.05258092848856588,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "67-56-1",
+      "name": "Methanol",
+      "model": "DIPPR 101",
+      "temperature_C": 55,
+      "app_Pa": 68762.94684476063,
+      "NIST_Pa": 68745.5498886618,
+      "deviation_percent": 0.025306301465355396,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C67561&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "141-78-6",
+      "name": "Ethyl acetate",
+      "model": "Antoine",
+      "temperature_C": 25,
+      "app_Pa": 12613.85885010161,
+      "NIST_Pa": 12615.993079340795,
+      "deviation_percent": -0.016916854866388942,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "141-78-6",
+      "name": "Ethyl acetate",
+      "model": "DIPPR 101",
+      "temperature_C": 25,
+      "app_Pa": 12425.620688705501,
+      "NIST_Pa": 12615.993079340795,
+      "deviation_percent": -1.5089766571530272,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "141-78-6",
+      "name": "Ethyl acetate",
+      "model": "Antoine",
+      "temperature_C": 40,
+      "app_Pa": 25110.736765256726,
+      "NIST_Pa": 25064.422602329876,
+      "deviation_percent": 0.18478049010610675,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "141-78-6",
+      "name": "Ethyl acetate",
+      "model": "DIPPR 101",
+      "temperature_C": 40,
+      "app_Pa": 24777.82247972898,
+      "NIST_Pa": 25064.422602329876,
+      "deviation_percent": -1.1434539193185156,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "141-78-6",
+      "name": "Ethyl acetate",
+      "model": "Antoine",
+      "temperature_C": 55,
+      "app_Pa": 46273.58889669098,
+      "NIST_Pa": 46177.142969929424,
+      "deviation_percent": 0.20886074919004294,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "141-78-6",
+      "name": "Ethyl acetate",
+      "model": "DIPPR 101",
+      "temperature_C": 55,
+      "app_Pa": 45812.56080336653,
+      "NIST_Pa": 46177.142969929424,
+      "deviation_percent": -0.7895295012086634,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C141786&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "108-88-3",
+      "name": "Toluene",
+      "model": "Antoine",
+      "temperature_C": 25,
+      "app_Pa": 3789.037627262401,
+      "NIST_Pa": 3791.51100254244,
+      "deviation_percent": -0.0652345536747867,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108883&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "108-88-3",
+      "name": "Toluene",
+      "model": "DIPPR 101",
+      "temperature_C": 25,
+      "app_Pa": 3803.9029826903084,
+      "NIST_Pa": 3791.51100254244,
+      "deviation_percent": 0.32683487241784714,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108883&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "108-88-3",
+      "name": "Toluene",
+      "model": "Antoine",
+      "temperature_C": 40,
+      "app_Pa": 7890.886174308626,
+      "NIST_Pa": 7879.726030238507,
+      "deviation_percent": 0.14163111797660388,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108883&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "108-88-3",
+      "name": "Toluene",
+      "model": "DIPPR 101",
+      "temperature_C": 40,
+      "app_Pa": 7880.338688891197,
+      "NIST_Pa": 7879.726030238507,
+      "deviation_percent": 0.007775126322151493,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108883&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "108-88-3",
+      "name": "Toluene",
+      "model": "Antoine",
+      "temperature_C": 55,
+      "app_Pa": 15158.76560611213,
+      "NIST_Pa": 15139.37623840736,
+      "deviation_percent": 0.1280724344215889,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108883&Mask=4&Type=ANTOINE"
+    },
+    {
+      "cas": "108-88-3",
+      "name": "Toluene",
+      "model": "DIPPR 101",
+      "temperature_C": 55,
+      "app_Pa": 15105.254250040227,
+      "NIST_Pa": 15139.37623840736,
+      "deviation_percent": -0.22538569508939732,
+      "source": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C108883&Mask=4&Type=ANTOINE"
+    }
+  ]
+}

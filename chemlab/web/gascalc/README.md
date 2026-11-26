@@ -4,8 +4,10 @@ Ouvrir `index.html`, ou utiliser `/ui/gascalc/` depuis l’interface NOx. Le cal
 
 ## Fonctionnalités
 
-- 503 entrées, 665 séries : Antoine/Poling (325), DIPPR 101/Perry (340).
-- Pression de vapeur depuis température et inversion dans le domaine publié.
+- 1 803 entrées de catalogue, dont 1 300 entrées Stull supplémentaires. Ce nombre inclut des variantes de noms OCR, sans certification de molécules uniques.
+- 665 corrélations Poling/Perry et 1 634 lignes de tables Stull, dont 1 464 calculables à partir d'au moins deux points retenus.
+- Pression de vapeur depuis température et inversion dans le domaine, avec interpolation log(P)–1/T pour les tables.
+- Hors plage : estimation Clausius–Clapeyron ancrée à la limite la plus proche, valeur marquée « extrapolé » et avertissement visible.
 - Neuf unités de pression absolue, courbe, tables et exports CSV/JSON avec provenance.
 - Estimation Clausius–Clapeyron à enthalpie constante, choix de groupes approximatifs Mozga, calibration sur deux points et transfert depuis une corrélation tabulée.
 
@@ -15,11 +17,11 @@ Cette intégration ne lie pas encore les calculs à une expérience ou à un éc
 
 Les séries existantes proviennent des compilations Poling (2001) et Perry (2008) distribuées par Chemicals. La date de récupération (19 novembre 2026) n’est pas la date des mesures. NIST/DIPPR/ThermoML sont documentés comme sources possibles dans `SOURCES.md`; aucune mise à jour automatique depuis ces services n’est effectuée.
 
-Les coefficients utilisent K et Pa. Antoine utilise un logarithme décimal, DIPPR 101 un logarithme naturel. Les domaines tabulés sont respectés : aucune extrapolation des corrélations publiées. La calibration Clausius–Clapeyron reste une approximation et ne crée pas une incertitude connue. Les quatre chiffres significatifs affichés ne constituent pas une précision garantie.
+Les coefficients utilisent K et Pa. Antoine utilise un logarithme décimal, DIPPR 101 un logarithme naturel. Les fonctions strictes restent limitées au domaine; l'interface peut estimer hors plage avec une méthode distincte, signalée. La calibration et l'extrapolation Clausius–Clapeyron restent approximatives, sans incertitude connue. Les quatre chiffres significatifs affichés ne constituent pas une précision garantie.
 
 La base est essentiellement consacrée aux corps purs; l’entrée « Air » est une représentation pseudo-composant, pas un modèle de mélange ni un calcul d’équilibre multicomposant. Aucun azéotrope ou mélange utilisateur n’est calculé. La plage d’une corrélation ne garantit pas la stabilité de la phase liquide ni l’absence de décomposition. La température du bain d’un rotavap n’est pas celle du liquide.
 
-Le PDF Stull personnel et le premier wrapper RMN externe ne sont pas inclus. Les données et leur licence sont conservées dans les fichiers JSON/TSV et `LICENSE-donnees.txt`. Le code original du site Witek Mozga n’est pas repris.
+Les 25 pages de tables Stull ont été extraites et comparées à la couche texte du PDF. Les cellules ambiguës ou annotées sont conservées, mais exclues des calculs. Voir `EXTRACTION_STULL.md`. Le PDF personnel n'est pas copié dans le dépôt; `CHEMLAB_STULL_PDF` permet sa consultation locale. Les données Poling/Perry et leur licence restent dans les fichiers JSON/TSV et `LICENSE-donnees.txt`. Le code du site Witek Mozga n’est pas repris.
 
 ## Validation
 
@@ -28,6 +30,38 @@ Depuis ce dossier :
 ```bash
 node tests.cjs
 node integration-tests.cjs
+node catalogue-integration-tests.cjs
+node extrapolation-tests.cjs
+node reference-tests.cjs
+node stull-reference-tests.cjs
 ```
 
-Le premier contrôle 13 965 points, monotonie, inversion P↔T, domaines, pressions invalides, quelques points d’ébullition de référence et calibration. Le second exécute les interactions des unités, des groupes, du transfert de calibration et des erreurs dans un DOM simulé. Ce n’est pas une validation métrologique des données, ni un essai tactile réel.
+Le contrôle numérique parcourt 44 709 points : monotonie, inversion P↔T, domaines, pressions invalides et calibration. Les tests d'interaction couvrent les unités, les séries Stull incomplètes et l'extrapolation signalée. Les comparaisons NIST restent ciblées sur six solvants, pas toute l'extraction. Ce n’est pas une validation métrologique de chaque cellule, ni un essai tactile réel.
+
+## Panneaux supplémentaires et réacteur Parr
+
+Le lien « 03 · Réacteur Parr » ouvre le panneau `#parr`. Le module propose aussi
+la comparaison des pressions de vapeur, l’ébullition à deux pressions, les gaz
+parfaits et la conversion masse/moles/molécules. Les comparaisons et les deux
+états suivent le composé et la corrélation sélectionnés dans la base existante.
+
+Depuis la racine du dépôt, pour servir uniquement les fichiers statiques :
+
+```powershell
+python -m http.server 8091 --bind 127.0.0.1 --directory chemlab/web/gascalc
+```
+
+Ouvrir ensuite <http://127.0.0.1:8091/#parr>. On peut également ouvrir directement
+`chemlab/web/gascalc/index.html` dans le navigateur et cliquer sur le lien Parr.
+Avec le serveur ChemLab existant, utiliser `/ui/gascalc/#parr`.
+Le serveur statique ne fournit pas la route du PDF personnel Stull.
+
+Le panneau Parr calcule un inventaire gazeux conservé à partir d’une cible à
+chaud, des espaces de tête, des pressions partielles et des facteurs Z saisis.
+Le choix du gaz affiche des propriétés de référence et permet de convertir la
+charge en masse; il ne calcule pas Z. Changer de gaz efface les facteurs Z et la
+pression résiduelle. Les limites et règles du profil inclus dans le patch
+(1 900 psig, 325 °C, marge de 100 psi sous le disque et fractions de remplissage)
+ne constituent pas une vérification des caractéristiques du montage ni de la
+directive Kemitek citée. Les limites applicables et les données du procédé
+restent à confirmer avant utilisation.

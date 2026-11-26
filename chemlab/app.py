@@ -6,15 +6,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse
-
-from chemlab.artifacts import (
-    ArtifactStore,
-    ArtifactUnavailable,
-    MissingArtifact,
-    DEFAULT_LIMIT,
-)
-from chemlab.artifact_routes import artifact_router
+from fastapi.responses import FileResponse
 
 from chemlab.literature import Literature
 from chemlab.models import (
@@ -28,13 +20,7 @@ from chemlab.models import (
 from chemlab.store import Conflict, Store, UnknownProject
 
 
-def create_app(
-    db_path=None,
-    token=None,
-    literature_path=None,
-    artifact_root=None,
-    artifact_limit=None,
-):
+def create_app(db_path=None, token=None, literature_path=None, stull_pdf_path=None):
     token = token or os.environ.get("CHEMLAB_TOKEN")
     if not token or len(token) < 24:
         raise RuntimeError(
@@ -44,17 +30,6 @@ def create_app(
     selected_index = literature_path or os.environ.get("CHEMLAB_LITERATURE_INDEX")
     literature = Literature(Path(selected_index) if selected_index else None)
     store = Store(db_path)
-    artifact_root = Path(
-        artifact_root
-        or os.environ.get("CHEMLAB_ARTIFACT_ROOT")
-        or db_path.parent / (db_path.name + ".artifacts")
-    )
-    web_path = Path(__file__).parent / "web"
-    if artifact_root.resolve().is_relative_to(web_path.resolve()):
-        raise ValueError("Artifact storage must be outside the public UI directory")
-    if artifact_limit is None:
-        artifact_limit = int(os.environ.get("CHEMLAB_ARTIFACT_LIMIT", DEFAULT_LIMIT))
-    artifacts = ArtifactStore(store, artifact_root, artifact_limit)
 
     def authorize(authorization: str | None = Header(default=None)):
         expected = "Bearer " + token
@@ -73,20 +48,6 @@ def create_app(
         redoc_url=None,
         openapi_url=None,
     )
-    app.state.artifacts = artifacts
-    app.include_router(artifact_router(artifacts))
-
-    @app.exception_handler(MissingArtifact)
-    async def missing_artifact(request, exc):
-        return JSONResponse({"detail": str(exc)}, status_code=404)
-
-    @app.exception_handler(ArtifactUnavailable)
-    async def unavailable_artifact(request, exc):
-        return JSONResponse({"detail": "Artifact storage unavailable"}, status_code=503)
-
-    @app.exception_handler(Conflict)
-    async def artifact_conflict(request, exc):
-        return JSONResponse({"detail": str(exc)}, status_code=409)
 
     @app.middleware("http")
     async def private_responses(request, call_next):
@@ -99,6 +60,18 @@ def create_app(
     # The shell contains no data or credentials. API routes retain the common
     # Bearer dependency; StaticFiles is deliberately mounted outside that layer.
     web_path = Path(__file__).parent / "web"
+    selected_stull = stull_pdf_path or os.environ.get("CHEMLAB_STULL_PDF")
+    if selected_stull:
+        stull_reference = Path(selected_stull).resolve()
+        if not stull_reference.is_file():
+            raise RuntimeError("Configured Stull PDF was not found")
+
+        async def serve_stull_reference(request):
+            return FileResponse(stull_reference, media_type="application/pdf")
+
+        # Like the GasCalc shell, this explicitly configured reference is local
+        # static content; it does not expose arbitrary paths from requests.
+        app.add_route("/ui/gascalc/stull-source.pdf", serve_stull_reference)
     if web_path.is_dir():
         app.mount("/ui", StaticFiles(directory=web_path, html=True), name="ui")
 

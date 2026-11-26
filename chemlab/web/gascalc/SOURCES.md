@@ -1,6 +1,6 @@
 # Sources complémentaires et actualisation
 
-Vérification documentaire : 19 novembre 2026 (Québec). La date de consultation d’une base ne constitue pas la date d’une mesure. Aucune nouvelle donnée de ces services n’est importée dans cette version. Les 665 séries existantes proviennent des compilations Poling et Perry distribuées par Chemicals, et non de la transcription du PDF Stull.
+Vérification documentaire : 20 novembre 2026 (Québec). La date de consultation d’une base ne constitue pas la date d’une mesure. Les 665 corrélations initiales proviennent de Poling et Perry via Chemicals. Elles sont désormais accompagnées de 1 634 lignes de tables extraites du PDF Stull fourni; voir `EXTRACTION_STULL.md`. Les coefficients NIST consultés servent à la comparaison ciblée, sans import massif ni mise à jour automatique depuis les services ci-dessous.
 
 | Source | Utilité | Limite |
 |---|---|---|
