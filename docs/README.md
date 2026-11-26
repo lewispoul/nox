@@ -3,6 +3,13 @@
 Welcome to the NOX API documentation! All guides, reports, and specifications are now organized by category for easy navigation.
 
 ## � Directory Structure
+## Start here
+
+- [Private local runtime](RUNTIME_LOCAL.md) — current Linux/WSL setup
+- [Outdated files and migration status](OUTDATED_FILES.md) — removed scripts and legacy deployment paths
+- [Root README](../README.md) — project overview and validation commands
+
+## 📁 Directory Structure
 
 **Milestone Reports:**
 * `milestone-reports/` — Completion reports for major project milestones and steps.

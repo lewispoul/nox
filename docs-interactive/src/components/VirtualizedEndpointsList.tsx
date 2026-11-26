@@ -1,7 +1,7 @@
 'use client';
 
 import React, { memo } from 'react';
-import { FixedSizeList as List } from 'react-window';
+import { List, type RowComponentProps } from 'react-window';
 import { Endpoint } from '../types/api';
 import EndpointCard from './EndpointCard';
 
@@ -14,17 +14,19 @@ interface VirtualizedEndpointsListProps {
 }
 
 interface ItemRendererProps {
-  index: number;
-  style: React.CSSProperties;
-  data: {
-    endpoints: Endpoint[];
-    favorites: string[];
-    onToggleFavorite: (endpointId: string) => void;
-  };
+  endpoints: Endpoint[];
+  favorites: string[];
+  onToggleFavorite: (endpointId: string) => void;
 }
 
-const ItemRenderer = memo(({ index, style, data }: ItemRendererProps) => {
-  const { endpoints, favorites, onToggleFavorite } = data;
+const ItemRenderer = memo(({
+  index,
+  style,
+  ariaAttributes,
+  endpoints,
+  favorites,
+  onToggleFavorite
+}: RowComponentProps<ItemRendererProps>) => {
   const endpoint = endpoints[index];
   
   if (!endpoint) return null;
@@ -33,7 +35,7 @@ const ItemRenderer = memo(({ index, style, data }: ItemRendererProps) => {
   const isFavorite = favorites.includes(endpointId);
 
   return (
-    <div style={style} className="px-1">
+    <div {...ariaAttributes} style={style} className="px-1">
       <div className="pb-4">
         <EndpointCard
           endpoint={endpoint}
@@ -91,15 +93,14 @@ const VirtualizedEndpointsList: React.FC<VirtualizedEndpointsListProps> = ({
       
       <div className="p-4">
         <List
-          height={height}
-          width="100%"
-          itemCount={endpoints.length}
-          itemSize={itemHeight}
-          itemData={itemData}
+          defaultHeight={height}
+          rowComponent={ItemRenderer}
+          rowCount={endpoints.length}
+          rowHeight={itemHeight}
+          rowProps={itemData}
+          style={{ height, width: '100%' }}
           className="scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100"
-        >
-          {ItemRenderer}
-        </List>
+        />
       </div>
     </div>
   );

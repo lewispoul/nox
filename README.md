@@ -33,7 +33,10 @@ NOX API combines secure Python/shell execution with advanced AI agent capabiliti
 
 ## 📚 Documentation
 
-All documentation has been comprehensively organized in the [`docs/`](./docs/) directory.
+- [Documentation index](./docs/README.md)
+- [Local runtime guide](./docs/RUNTIME_LOCAL.md)
+- [Outdated files and migration guide](./docs/OUTDATED_FILES.md)
+- [Deployment guides](./docs/deployment-guides/)
 
 **Quick Start:**
 - 📖 **[Documentation Index](./docs/INDEX.md)** - Complete documentation overview
@@ -48,16 +51,34 @@ All documentation has been comprehensively organized in the [`docs/`](./docs/) d
 - ✅ **IAM 2.0 Integration** - Advanced authentication and role-based access control
 - ✅ **Agent System Enhancement** - Improved autonomous coding capabilities
 - ✅ **API Stability** - Secure execution platform with comprehensive safeguards
-
-## 🛠️ Quick Setup
+## Private local runtime (WSL / Linux, Python 3.12)
 
 ```bash
-# Clone the repository
-git clone https://github.com/lewispoul/nox.git
-cd nox
+bash scripts/run_local.sh
+```
 
-# Install dependencies
-pip install -r requirements.txt
+This creates `.venv-local`, installs the pinned minimal runtime and starts the API
+on `127.0.0.1:8080`. It disables chromatography in this profile; the full API
+configuration and existing scientific dependencies remain available separately.
+
+Prerequisites:
+
+- Python 3.12 and `python3.12-venv`
+- Redis is optional for the basic local API
+- xTB/Psi4 executables are not required for the synthetic smoke test
+
+Install Python 3.12 on Debian/Ubuntu when it is missing:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y python3.12 python3.12-venv
+bash scripts/run_local.sh
+```
+
+The launcher creates or updates `.venv-local` automatically. If `requirements-local.lock`
+changes, rerun the launcher; it detects the lock digest and reinstalls dependencies.
+
+Run synthetic end-to-end checks with automatic cleanup:
 
 # Run the private local API
 python -m uvicorn api.main:app --host 127.0.0.1 --port 8080
@@ -71,6 +92,25 @@ Node dependencies and building the interface, double-click
 `Open Chemistry Hub.cmd` at the repository root. The launcher starts both the
 Nox API and Chemistry Hub from this repository; it does not require OpenClaw or
 the former WSL checkout.
+```bash
+bash scripts/run_local.sh smoke
+bash scripts/run_local.sh smoke --redis-server /usr/bin/redis-server
+```
+
+The Redis check starts its own loopback instance on a temporary port and verifies
+queued work, worker/API restarts, AOF persistence and reconnection. It does not
+use an existing Redis instance. See [the runtime guide](docs/RUNTIME_LOCAL.md)
+for configuration and limitations.
+
+## 🧪 Tests
+
+```bash
+.venv/bin/python -m pytest -q
+bash scripts/run_local.sh smoke
+```
+
+The development virtualenv currently contains the test dependencies. The full suite
+and the local smoke test are the supported validation commands.
 
 ### Chromatography endpoint
 

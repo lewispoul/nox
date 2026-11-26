@@ -46,3 +46,6 @@ artifacts/
 
 # Runtime
 .run/
+
+# Minimal local runtime environment
+.venv-local/

@@ -111,20 +111,36 @@ class RedisJobsStore:
         )
 
 
-# factory
+# Dispatch and storage must agree about the execution mode.
+def get_job_redis_url():
+    from api.services.settings import settings
+
+    force_local = os.getenv("JOBS_FORCE_LOCAL")
+    if force_local is not None:
+        local = force_local.lower() in ("1", "true", "yes")
+    else:
+        local = settings.jobs_force_local
+    return None if local else (os.getenv("REDIS_URL") or None)
+
+
 _store_singleton = None
+_store_config = None
+_store_lock = threading.RLock()
 
 
 def get_store():
-    global _store_singleton
-    if _store_singleton is not None:
-        return _store_singleton
-    REDIS_URL = os.getenv("REDIS_URL")
-    if REDIS_URL:
-        import redis
+    global _store_singleton, _store_config
+    redis_url = get_job_redis_url()
+    config = (redis_url, os.getenv("JOBS_PREFIX", "jobs:"))
+    with _store_lock:
+        if _store_singleton is None or _store_config != config:
+            if redis_url:
+                import redis
 
-        client = redis.from_url(REDIS_URL)
-        _store_singleton = RedisJobsStore(client)
-    else:
-        _store_singleton = InMemoryJobsStore()
-    return _store_singleton
+                client = redis.from_url(redis_url)
+                store = RedisJobsStore(client)
+            else:
+                store = InMemoryJobsStore()
+            _store_singleton = store
+            _store_config = config
+        return _store_singleton
