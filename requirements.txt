@@ -2,45 +2,36 @@
 # Production dependencies for Docker container
 
 # Core FastAPI and ASGI server
-fastapi==0.165.0
-uvicorn[standard]==0.54.0
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
 
 # Database and ORM
-asyncpg==0.32.0
-psycopg2-binary==2.9.13
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
 
 # Authentication and OAuth2
 python-jose[cryptography]==3.5.0
-authlib==1.9.10
-python-multipart==0.0.34
-passlib[bcrypt]==1.9.5
+authlib==1.6.3
+python-multipart==0.0.22
+passlib[bcrypt]==1.7.4
 
 # HTTP client for OAuth2 providers
 httpx==0.28.1
 
 # Task queue and background jobs
-dramatiq==2.2.1
-redis==8.2.0
+dramatiq==2.2.0
+redis==8.1.0
 
 # Security and cryptography
-cryptography==50.0.2
+cryptography==50.0.0
 
 # Environment and configuration
-python-dotenv==1.2.4
-pydantic==2.14.4
-pydantic-settings==2.16.3
+python-dotenv==1.1.1
+pydantic==2.13.4
+pydantic-settings==2.15.0
 
 # Monitoring and metrics
-prometheus-client==0.26.0
-
-# Chromatography prediction
-joblib==1.6.0
-numpy==2.5.5
-openpyxl==3.1.5
-pandas==3.1.1
-rdkit==2026.9.2
-scikit-learn==1.9.1
-scipy==1.18.1
+prometheus-client==0.22.1
 
 # Chromatography prediction
 joblib==1.5.3
@@ -52,8 +43,8 @@ scikit-learn==1.9.0
 scipy==1.18.0
 
 # Utilities
-python-dateutil==4.0.0
+python-dateutil==2.9.0.post0
 
 # Development and testing (optional)
-pytest==9.2.0
-pytest-asyncio==1.5.0
+pytest==8.4.2
+pytest-asyncio==1.2.0

@@ -1,5 +1,5 @@
 {
-  "name": "kemitek-chemistry-hub",
+  "name": "chemistry-hub",
   "version": "0.1.0",
   "private": true,
   "engines": {
@@ -14,6 +14,7 @@
     "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
+    "3dmol": "^2.5.5",
     "drizzle-orm": "0.45.2",
     "ketcher-core": "^3.17.2",
     "ketcher-react": "^3.17.2",

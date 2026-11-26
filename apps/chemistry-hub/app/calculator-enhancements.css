@@ -1,0 +1,23 @@
+.catalogSummary {
+  margin: -8px 0 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.toolList {
+  max-height: 620px;
+  scrollbar-width: thin;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 600px) {
+  .toolList {
+    max-height: 380px;
+  }
+}

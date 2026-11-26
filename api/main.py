@@ -2,9 +2,8 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import RedirectResponse
 
-from api.routes import agent, jobs, predict
+from api.routes import agent, engines, jobs, library, predict
 
 
 app = FastAPI(title="Nox API", version="0.2.0")
@@ -26,11 +25,6 @@ app.add_middleware(
 )
 
 
-@app.get("/", include_in_schema=False)
-def root():
-    return RedirectResponse(url="/docs")
-
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -43,3 +37,5 @@ if os.getenv("NOX_ENABLE_CHROMATOGRAPHY", "1").lower() not in ("0", "false", "no
 
     app.include_router(chromatography.router)
 app.include_router(agent.router)
+app.include_router(engines.router)
+app.include_router(library.router)

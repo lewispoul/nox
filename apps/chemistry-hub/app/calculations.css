@@ -1,0 +1,234 @@
+.calculationsPage {
+  padding: 55px 5vw 80px;
+}
+.calculationsHead {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+.calculationsHead h1 {
+  font:
+    clamp(48px, 6vw, 78px) / 0.95 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.calculationsHead p:last-child {
+  color: var(--muted);
+  max-width: 700px;
+  line-height: 1.55;
+}
+.calculationWorkspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 1.15fr) minmax(250px, 0.7fr);
+  gap: 14px;
+  align-items: start;
+}
+.calculationForm,
+.jobPanel,
+.resultPanel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px;
+}
+.resultPanel {
+  grid-column: 1 / -1;
+}
+.calculationForm label > span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+.calculationForm textarea {
+  width: 100%;
+  min-height: 230px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  background: #f8f9f5;
+  padding: 14px;
+  font:
+    12px/1.55 Consolas,
+    monospace;
+}
+.calculationOptions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+.calculationOptions select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 12px;
+}
+.checkOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin-top: 17px;
+}
+.checkOption span {
+  margin: 0 !important;
+  color: var(--ink) !important;
+}
+.calculationRun {
+  width: 100%;
+  margin-top: 18px;
+}
+.calculationRun:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.batchSubmit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+.batchSubmit b,
+.batchSubmit small {
+  display: block;
+}
+.batchSubmit small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.jobList {
+  display: grid;
+  gap: 7px;
+}
+.jobList button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: #f7f8f3;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.jobList button.selected {
+  border-left: 5px solid var(--acid);
+}
+.jobList small {
+  color: var(--muted);
+  font-family: Consolas, monospace;
+}
+.jobState {
+  border-radius: 99px;
+  padding: 4px 7px;
+  background: #eceee8;
+  font-size: 8px;
+  text-transform: uppercase;
+}
+.jobState.done {
+  background: #dff1e5;
+  color: #205d3b;
+}
+.jobState.failed {
+  background: #fee2d9;
+  color: #9c2d18;
+}
+.jobState.running {
+  background: #fff0c8;
+  color: #765300;
+}
+.scalarGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.scalarGrid > div {
+  background: var(--ink);
+  color: white;
+  padding: 22px;
+}
+.scalarGrid span {
+  display: block;
+  color: #b9cbc2;
+  font-size: 9px;
+}
+.scalarGrid strong {
+  font:
+    30px Georgia,
+    serif;
+  margin-right: 7px;
+}
+.scalarGrid b {
+  color: #b9cbc2;
+  font-size: 11px;
+}
+.artifactList {
+  margin-top: 22px;
+}
+.artifactList h3 {
+  font:
+    24px Georgia,
+    serif;
+}
+.artifactList div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font:
+    11px Consolas,
+    monospace;
+}
+.artifactList small {
+  color: var(--muted);
+}
+.artifactList a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+}
+.resultPanel .moleculeViewerShell {
+  margin-bottom: 18px;
+}
+.calculationError {
+  background: #fee2d9;
+  border: 1px solid #df9b88;
+  padding: 13px;
+  margin-top: 14px;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .calculationWorkspace {
+    grid-template-columns: 1fr;
+  }
+  .resultPanel {
+    grid-column: auto;
+  }
+}
+@media (max-width: 650px) {
+  .calculationsPage {
+    padding: 35px 16px 60px;
+  }
+  .calculationsHead {
+    align-items: start;
+    flex-direction: column;
+  }
+  .calculationsHead h1 {
+    font-size: 50px;
+  }
+  .calculationOptions,
+  .scalarGrid {
+    grid-template-columns: 1fr;
+  }
+  .calculationForm,
+  .jobPanel,
+  .resultPanel {
+    padding: 20px;
+  }
+}

@@ -49,3 +49,4 @@ artifacts/
 
 # Minimal local runtime environment
 .venv-local/
+.nox-data/

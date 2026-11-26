@@ -3,13 +3,22 @@ import { useMemo, useState } from "react";
 import { elements, tableRows, Element } from "./data";
 import SolventSection from "./SolventSection";
 import ChromatographySection from "./ChromatographySection";
+import SystemStatusSection from "./SystemStatusSection";
+import CalculationsSection from "./CalculationsSection";
+import LibrarySection from "./LibrarySection";
+import SpectraSection from "./SpectraSection";
+import { tools as expandedTools } from "./calculators";
 type Tab =
   | "home"
   | "chromatography"
   | "periodic"
   | "calculators"
   | "solvents"
-  | "lab";
+  | "lab"
+  | "calculations"
+  | "library"
+  | "spectra"
+  | "system";
 type Tool = {
   id: string;
   name: string;
@@ -171,15 +180,41 @@ const tools: Tool[] = [
       273.15,
   },
 ];
-const cats = ["All", ...Array.from(new Set(tools.map((t) => t.category)))];
+const replacedCalculatorIds = new Set([
+  "mass-to-moles",
+  "molarity",
+  "dilution",
+  "percent-yield",
+  "ideal-gas",
+  "ph-from-h",
+  "buffer-ph",
+  "beer-lambert",
+  "gibbs",
+  "radioactive-decay",
+  "tlc-rf",
+  "boiling-pressure",
+]);
+const calculatorTools = [
+  ...tools,
+  ...expandedTools.filter(
+    (candidate) => !replacedCalculatorIds.has(candidate.id),
+  ),
+];
+const cats = [
+  "All",
+  ...Array.from(new Set(calculatorTools.map((tool) => tool.category))),
+];
 export default function Home() {
   const [tab, setTab] = useState<Tab>("home"),
-    [query, setQuery] = useState(""),
+    [periodicQuery, setPeriodicQuery] = useState(""),
     [selected, setSelected] = useState<Element>(elements[5]);
-  const [tool, setTool] = useState(tools[0]),
+  const [calculatorQuery, setCalculatorQuery] = useState(""),
+    [tool, setTool] = useState(calculatorTools[0]),
     [cat, setCat] = useState("All"),
     [values, setValues] = useState<Record<string, number>>(() =>
-      Object.fromEntries(tools[0].fields.map((f) => [f.key, f.value])),
+      Object.fromEntries(
+        calculatorTools[0].fields.map((f) => [f.key, f.value]),
+      ),
     ),
     [history, setHistory] = useState<string[]>(() => {
       if (typeof window === "undefined") return [];
@@ -197,10 +232,10 @@ export default function Home() {
       return NaN;
     }
   }, [tool, values]);
-  const filtered = tools.filter(
+  const filtered = calculatorTools.filter(
     (t) =>
       (cat === "All" || t.category === cat) &&
-      t.name.toLowerCase().includes(query.toLowerCase()),
+      t.name.toLowerCase().includes(calculatorQuery.toLowerCase()),
   );
   function save() {
     const line =
@@ -215,9 +250,9 @@ export default function Home() {
         <button className="brand" onClick={() => setTab("home")}>
           <span className="mark">N</span>
           <span>
-            Kemitek
-            <br />
             <b>Chemistry Hub</b>
+            <br />
+            <small>Independent Nox workspace</small>
           </span>
         </button>
         <nav>
@@ -229,6 +264,10 @@ export default function Home() {
               "calculators",
               "solvents",
               "lab",
+              "library",
+              "calculations",
+              "spectra",
+              "system",
             ] as Tab[]
           ).map((x) => (
             <button
@@ -246,7 +285,15 @@ export default function Home() {
                       ? "Solvents"
                       : x === "lab"
                         ? "Lab tools"
-                        : "Overview"}
+                        : x === "library"
+                          ? "Library"
+                          : x === "calculations"
+                            ? "Calculations"
+                            : x === "spectra"
+                              ? "Spectra"
+                              : x === "system"
+                                ? "System"
+                                : "Overview"}
             </button>
           ))}
         </nav>
@@ -356,8 +403,8 @@ export default function Home() {
             <input
               className="search"
               placeholder="Search element, symbol, or number…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              value={periodicQuery}
+              onChange={(e) => setPeriodicQuery(e.target.value)}
             />
           </div>
           <div className="tableWrap">
@@ -366,10 +413,12 @@ export default function Home() {
                 row.map((z, gi) => {
                   const e = elements[z - 1];
                   const hit =
-                    !query ||
-                    e?.name.toLowerCase().includes(query.toLowerCase()) ||
-                    e?.symbol.toLowerCase() === query.toLowerCase() ||
-                    String(z) === query;
+                    !periodicQuery ||
+                    e?.name
+                      .toLowerCase()
+                      .includes(periodicQuery.toLowerCase()) ||
+                    e?.symbol.toLowerCase() === periodicQuery.toLowerCase() ||
+                    String(z) === periodicQuery;
                   return z ? (
                     <button
                       key={z}
@@ -453,11 +502,15 @@ export default function Home() {
           <div className="catalog">
             <p className="eyebrow">CALCULATOR LIBRARY</p>
             <h1>Chemistry calculators</h1>
+            <p className="catalogSummary">
+              {calculatorTools.length} bench, analytical, spectroscopy and
+              computational tools
+            </p>
             <input
               className="search"
               placeholder="Find a calculator…"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              value={calculatorQuery}
+              onChange={(e) => setCalculatorQuery(e.target.value)}
             />
             <div className="chips">
               {cats.map((c) => (
@@ -548,6 +601,10 @@ export default function Home() {
         </section>
       )}{" "}
       {tab === "solvents" && <SolventSection />}{" "}
+      {tab === "library" && <LibrarySection />}{" "}
+      {tab === "calculations" && <CalculationsSection />}{" "}
+      {tab === "spectra" && <SpectraSection />}{" "}
+      {tab === "system" && <SystemStatusSection />}{" "}
       {tab === "lab" && (
         <section className="labpage">
           <p className="eyebrow">AT THE BENCH</p>
@@ -586,7 +643,7 @@ export default function Home() {
         </section>
       )}
       <footer>
-        <span>KEMITEK CHEMISTRY HUB</span>
+        <span>CHEMISTRY HUB</span>
         <span>Local-first • Browser-based • Built for Windows</span>
       </footer>
     </main>
