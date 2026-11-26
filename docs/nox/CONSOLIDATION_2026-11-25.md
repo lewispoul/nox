@@ -54,7 +54,8 @@ merge ancestry was incorporated.
   install; `requirements-dev.txt` contains developer tools, and the historical
   `dev-requirements.txt` forwards to it. Phase-2 requirement documents remain
   historical and are not combined into the current installation.
-- Fixed quoting of the native Python dependency probe in the Windows launcher.
+- Fixed quoting of the native Python dependency probe in the Windows launcher;
+  it checks the complete API import and native xTB before choosing that runtime.
   WSL API startup now binds loopback. Added direct NOx/GasCalc launchers.
 - Added cross-platform line-ending rules and retained historical README content
   under `docs/legacy` while giving the current README one set of startup paths.

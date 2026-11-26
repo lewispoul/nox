@@ -43,7 +43,7 @@ function Test-NativeNoxRuntime {
   $probeError = Join-Path $RunDirectory "native-runtime-probe.error.log"
   $probe = Start-Process `
     -FilePath $NoxPython `
-    -ArgumentList @('-c', '"import api.main, uvicorn"') `
+    -ArgumentList @('-c', '"import api.main, uvicorn, shutil; from api.services.settings import settings; assert shutil.which(settings.xtb_bin)"') `
     -WorkingDirectory $NoxRepository `
     -Wait `
     -PassThru `
