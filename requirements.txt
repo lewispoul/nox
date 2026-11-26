@@ -33,6 +33,15 @@ pydantic-settings>=2.1.0
 # Monitoring and metrics
 prometheus-client==0.22.1
 
+# Chromatography prediction
+joblib==1.5.3
+numpy==2.5.2
+openpyxl==3.1.5
+pandas==3.0.5
+rdkit==2026.3.5
+scikit-learn==1.9.0
+scipy==1.18.0
+
 # Utilities
 python-dateutil==2.9.0.post0
 

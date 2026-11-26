@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 from pathlib import Path
 from typing import Any, Dict
+
+
+class CJNotAvailable(RuntimeError):
+    """Raised when a CJ calculation cannot be performed."""
 
 
 def _has_cantera() -> bool:
@@ -16,17 +21,32 @@ def _has_cantera() -> bool:
         return False
 
 
+def _hermetic_enabled() -> bool:
+    return os.getenv("NOX_HERMETIC_CHEMISTRY", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
 def run_cj(job_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
     """Run a Chapman–Jouguet detonation calculation (scaffold).
 
     The real implementation requires Cantera and thermochemical datasets. This
-    scaffold returns a structured response and, when Cantera is available,
-    leaves a hook to implement a proper CJ solve. Tests may monkeypatch this
-    function to provide deterministic outputs.
+    scaffold records traceable inputs when Cantera is available and leaves a
+    hook for a proper CJ solve. Deterministic fake values are available only
+    when ``NOX_HERMETIC_CHEMISTRY=1`` is explicitly enabled for tests.
     """
     job_dir.mkdir(parents=True, exist_ok=True)
 
     if not _has_cantera():
+        if not _hermetic_enabled():
+            raise CJNotAvailable(
+                "Cantera is not installed, so no CJ calculation was performed. "
+                "Set NOX_HERMETIC_CHEMISTRY=1 only in tests that require "
+                "deterministic placeholder output."
+            )
         # Hermetic fallback: deterministic Pcj/Tcj values with CSV artifact
         pcj = 2.0e9
         tcj = 3000.0
@@ -52,7 +72,7 @@ def run_cj(job_dir: Path, request: Dict[str, Any]) -> Dict[str, Any]:
             "returncode": 0,
             "available": False,
             "hermetic": True,
-            "message": "Cantera not available; returning hermetic CJ result",
+            "message": "TEST-ONLY hermetic CJ placeholder; not a calculated result",
         }
 
     # Placeholder structure for future implementation
