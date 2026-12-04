@@ -64,7 +64,7 @@ const vm = require('node:vm');
     }
   })
   const source = fs.readFileSync(path.join(__dirname, '../../../chemlab/web/app.js'), 'utf8')
-  const hooked = source.replace(/ {2}controls\(\);\r?\n\}\)\(/,
+  const hooked = source.replace(/ {2}controls\(\);?\r?\n\}\)\(/,
     '  controls();\n  root.testUI={state, resetArtifacts, refreshArtifacts};\n})(')
   assert.notEqual(hooked, source)
   vm.runInContext(hooked, context)
