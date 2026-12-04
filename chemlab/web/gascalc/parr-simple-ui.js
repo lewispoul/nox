@@ -3,44 +3,21 @@ if (typeof window !== 'undefined') (() => {
   const el = id => document.getElementById('plan-'+id), E=ParrEstimate;
   const pressure=VP.units, volume={mL:1,L:1000};
   const fmt=x=>new Intl.NumberFormat('fr',{maximumSignificantDigits:6}).format(x);
-  const gasData={generic:['Gaz générique (Z = 1)',null],N2:['Azote (N₂)',28.0134],H2:['Hydrogène (H₂)',2.01588],Ar:['Argon (Ar)',39.948],CO2:['Dioxyde de carbone (CO₂)',44.0095],NH3:['Ammoniac (NH₃)',17.0305],O2:['Oxygène (O₂)',31.9988],CO:['Monoxyde de carbone (CO)',28.0101],CH4:['Méthane (CH₄)',16.0425],C2H4:['Éthylène (C₂H₄)',28.0532],C3H6:['Propylène (C₃H₆)',42.0797],N2O:['Protoxyde d’azote (N₂O)',44.0128],H2S:['Sulfure d’hydrogène (H₂S)',34.0809]};
-  const quickVolume=document.getElementById('quick-volume'),quickUnit=document.getElementById('quick-unit');
-  const quickGas=document.getElementById('quick-gas'),quickLiquid=document.getElementById('quick-liquid');
+  const gasData={generic:['Gaz générique (Z = 1)',null],air:['Air sec — mélange',28.96546],N2:['Azote (N₂)',28.0134],H2:['Hydrogène (H₂)',2.01588],Ar:['Argon (Ar)',39.948],CO2:['Dioxyde de carbone (CO₂)',44.0095],NH3:['Ammoniac (NH₃)',17.0305],O2:['Oxygène (O₂)',31.9988],CO:['Monoxyde de carbone (CO)',28.0101],CH4:['Méthane (CH₄)',16.0425],C2H4:['Éthylène (C₂H₄)',28.0532],C3H6:['Propylène (C₃H₆)',42.0797],N2O:['Protoxyde d’azote (N₂O)',44.0128],H2S:['Sulfure d’hydrogène (H₂S)',34.0809]};
+  const quickGas=document.getElementById('quick-gas');
   for(const [key,[name]] of Object.entries(gasData))quickGas.add(new Option(name,key));
   quickGas.value='generic';
-  const quickOutput=document.getElementById('quick-answer');
-  document.getElementById('quick-form').onsubmit=event=>{event.preventDefault();quick();};
-  function quick(){
-    quickOutput.replaceChildren();
-    try{
-      if(!quickVolume.value.trim())throw Error('Entre simplement la quantité chargée en mL ou L.');
-      const V=Number(quickVolume.value)*(quickUnit.value==='L'?1000:1),isWater=quickLiquid.value==='water';
-      const cold=25,hot=325,vaporCold=isWater?E.water(cold).pressure:0,vaporHot=isWater?E.water(hot).pressure:0;
-      const factors=isWater?[E.waterExpansionForCharge(cold,hot,2000,V)]:[1.1,1.2,1.3];
-      const cases=factors.map(F=>({F,r:E.charge({vessel:2000,volume:V,F,cold,hot,
-        target:(1900+14.696)*pressure.psi,atmosphere:14.696*pressure.psi,
-        vaporCold,vaporHot,reserve:0,zCold:1,zHot:1,residual:0})}));
-      const middle=cases[isWater?0:1].r,[gasName,mass]=gasData[quickGas.value];
-      const headline=document.createElement('p');headline.className='quick-number';
-      headline.textContent='≈ '+Math.round(middle.gauge/pressure.psi)+' psi à froid';quickOutput.append(headline);
-      const amount=document.createElement('p');amount.textContent='Inventaire du gaz libre : '+middle.moles.toFixed(2).replace('.',',')+' mol'+(mass?' · '+(middle.moles*mass).toFixed(1).replace('.',',')+' g de '+gasName:'')+'.';quickOutput.append(amount);
-      const table=document.createElement('table');
-      const heading=document.createElement('tr');for(const label of ['Dilatation du liquide','Pression totale à froid','Volume occupé à chaud']){const th=document.createElement('th');th.textContent=label;heading.append(th);}table.append(heading);
-      for(const {F,r} of cases){const tr=document.createElement('tr');for(const text of ['+'+((F-1)*100).toFixed(1).replace('.',',')+' %',Math.round(r.gauge/pressure.psi)+' psi mano',Math.round(r.occupied)+' mL']){const td=document.createElement('td');td.textContent=text;tr.append(td);}table.append(tr);}quickOutput.append(table);
-      const source=document.createElement('p');source.textContent=isWater?'Eau : densité et vapeur IAPWS à saturation. À 325 °C, vapeur ≈ '+Math.round(vaporHot/pressure.psi)+' psi absolus; cette contribution est déduite du budget de pression du gaz.':'Autre liquide : scénarios +10/+20/+30 % et vapeur négligée; aucune propriété mesurée du liquide n’est présumée.';quickOutput.append(source);
-      const note=document.createElement('p');note.textContent='Modèle gaz parfait Z = 1, sans gaz résiduel initial. Consommation, dissolution, gaz produits et exothermie non calculés. Ordre de grandeur du bilan physique, pas une consigne de charge validée.';quickOutput.append(note);
-    }catch(error){quickOutput.textContent=error.message;}
-  }
-  quickVolume.addEventListener('input',()=>{if(quickVolume.value.trim())quick();else quickOutput.textContent='Entre une quantité de liquide.';});
-  for(const input of [quickVolume,quickUnit,quickGas,quickLiquid])input.addEventListener('change',()=>{if(quickVolume.value.trim())quick();});
   document.getElementById('quick-refine').onclick=()=>{
     const panel=document.getElementById('parr-refine');panel.open=true;
-    el('example').onclick();el('volume').value=Number(quickVolume.value)*(quickUnit.value==='L'?1000:1);
-    el('expansion').value=quickLiquid.value==='water'?'water':'factor';el('factor').value=1.2;
-    el('vapor').value=quickLiquid.value==='water'?'bank':'zero';
-    if(quickLiquid.value==='water'){chem=DB.find(c=>c.cas==='7732-18-5');select();}
-    el('notice').textContent='Mode rapide repris. Modifier les données ou les hypothèses ci-dessous.';render();
-    panel.scrollIntoView({block:'start',behavior:'smooth'});
+    el('example').onclick();
+    const read=id=>document.getElementById(id).value;
+    el('volume').value=Number(read('quick-volume'))*(read('quick-unit')==='L'?1000:1);
+    el('vessel').value=read('heat-vessel');el('cold').value=read('heat-cold');el('hot').value=read('heat-hot');
+    el('expansion').value=read('quick-liquid')==='water'?'water':'factor';
+    el('factor').value=1+Number(read('heat-expansion'))/100;
+    el('vapor').value=read('quick-liquid')==='water'?'bank':'unknown';
+    el('notice').textContent='Autre modèle à deux états : sans correction du volume évaporé. Renseigner la cible et les hypothèses de ce formulaire indépendant.';render();
+    panel.scrollIntoView({block:'start'});
   };
   function n(id) {const x=el(id).value;if(!x.trim()||!Number.isFinite(+x))throw Error('Renseigner « '+el(id).getAttribute('aria-label')+' ».');return +x;}
   function options(id,units,initial,fields) {
