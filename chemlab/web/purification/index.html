@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>NOx · Purification</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="purification.css">
+<script src="engine.js" defer></script><script src="ui.js" defer></script>
+</head>
+<body>
+<header><a href="../" class="badge">← NOx</a><div><h1>Purification</h1><p>Réaction → CCM → méthode à tester</p></div><span class="badge">Pilote local</span></header>
+<main>
+<section>
+<h2>1. Réaction</h2>
+<label for="reaction">Coller le CDXML ou le contenu d’un fichier RXN V2000</label>
+<textarea id="reaction" rows="3" spellcheck="false" placeholder="Le document reste sur cet ordinateur"></textarea>
+<label for="reaction-file">Ou ouvrir un fichier .cdxml / .rxn</label><input id="reaction-file" type="file" accept=".cdxml,.rxn">
+<button id="import" type="button">Lire la réaction</button><p id="import-status" role="status"></p>
+<label for="target">Produit cible (nom court ou identifiant)</label><input id="target" maxlength="100" placeholder="Produit">
+<label for="competitors">Composés à séparer, y compris les taches inconnues (séparés par des virgules)</label><input id="competitors" maxlength="400" placeholder="Impureté A, Tache inconnue 1">
+<p class="hint">Confirmer les rôles manuellement. Le pilote préserve le document d’origine, sans convertir les structures ni associer automatiquement les taches.</p>
+</section>
+<section>
+<h2>2. Plaque CCM</h2>
+<label for="eluent">Éluant et proportions</label><input id="eluent" maxlength="120" placeholder="AcOEt/heptane 50:50">
+<label for="solubility">Produit soluble dans ce mélange à la concentration testée?</label><select id="solubility"><option value="unknown">Non vérifié</option><option value="yes">Oui, observé</option><option value="no">Non, observé</option></select>
+<label for="image">Photo de face (PNG, JPEG ou WebP, facultatif)</label><input type="file" id="image" accept="image/png,image/jpeg,image/webp">
+<p class="hint">Saisis les Rf directement ou pointe le dépôt, le front et la tache. Utilise une photo de face; pas de correction de perspective dans cette version.</p>
+<div id="rfs"></div>
+<div id="photo-panel" hidden>
+<label for="spot-reader">Tache à mesurer</label><select id="spot-reader"></select>
+<button type="button" class="secondary" id="reset-photo">Reprendre les trois points</button>
+<p id="photo-status" role="status"></p>
+<canvas id="plate" aria-label="Image de la plaque CCM. Alternative accessible : champs numériques Rf." ></canvas>
+</div>
+<button type="button" id="add-plate">Ajouter cette CCM</button><p id="plate-status" role="status"></p>
+<ul id="plates" class="events"></ul>
+</section>
+<section>
+<h2>3. Recommandation</h2>
+<p class="hint">Propositions à confirmer, pas des programmes à exécuter. Même phase stationnaire pour les CCM d’un dossier. Aucun instrument commandé.</p>
+<div id="plan" aria-live="polite"></div>
+<button type="button" class="secondary" id="download">Exporter le dossier JSON</button>
+<p class="hint">Rien n’est sauvegardé automatiquement. Le JSON contient les structures d’origine et les cotes, pas les pixels de la photo. Garde les originaux séparément.</p>
+</section>
+</main>
+</body></html>

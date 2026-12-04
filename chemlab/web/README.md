@@ -32,3 +32,34 @@ Ces tests couvrent surtout le réessai de note, les réponses de projets en ordr
 inversé, les changements de session, la déconnexion pendant un envoi et le
 câblage statique. Ils ne prouvent pas l’ergonomie tactile ni l’utilisation sur
 un téléphone réel.
+
+## Fichiers de l’expérience
+
+Sélectionner une expérience et joindre un fichier original depuis le navigateur.
+La liste est paginée et chaque fichier peut être téléchargé sans aperçu intégré.
+Le serveur conserve les octets d’origine et affiche leur empreinte SHA-256.
+Un envoi interrompu peut être réessayé avec le même identifiant tant que la page
+reste ouverte. Les originaux confirmés ne peuvent pas être remplacés ou supprimés
+depuis l’interface. Voir [ARTIFACTS.md](../ARTIFACTS.md) pour les limites et la
+configuration. L’enregistrement automatique des résultats GasCalc reste distinct.
+
+Sur un pilote jetable avec SQLite neuf, le test du flux sans navigateur utilise
+le vrai serveur, avec un DOM simulé :
+
+```sh
+node tests/chemlab/ui/artifacts-live.cjs http://127.0.0.1:8000 "$CHEMLAB_TOKEN"
+```
+
+Avec Python Playwright et Chromium déjà installés, ce test facultatif exerce
+les mêmes opérations depuis le navigateur :
+
+```sh
+python tests/chemlab/ui/artifacts-smoke.py http://127.0.0.1:8000 "$CHEMLAB_TOKEN"
+```
+
+Ces deux tests ajoutent des projets et expériences fictifs. Ne pas les lancer
+contre une base de données de travail.
+
+## Purification
+
+Voir [PURIFICATION.md](../PURIFICATION.md) pour le flux local réaction → CCM → recommandations.

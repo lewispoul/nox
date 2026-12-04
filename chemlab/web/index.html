@@ -54,9 +54,23 @@
     <div class="section-heading"><h2 id="journal-title">Journal de l’expérience</h2><button id="refresh-events" class="secondary" type="button" disabled>Actualiser</button></div>
     <p id="journal-status" role="status" aria-live="polite">Aucune expérience sélectionnée.</p><ol id="events" class="events"></ol>
   </section>
+  <section aria-labelledby="artifacts-title">
+    <div class="section-heading"><h2 id="artifacts-title">Fichiers de l’expérience</h2><button id="refresh-artifacts" class="secondary" type="button" disabled>Actualiser</button></div>
+    <form id="artifact-form">
+      <label for="artifact-file">Fichier original</label><input id="artifact-file" type="file" disabled>
+      <p class="hint">Le fichier reste sur ce pilote local. Une fois joint, l’original ne peut pas être remplacé ou supprimé depuis cette interface.</p>
+      <button id="save-artifact" type="submit" disabled>Joindre à l’expérience</button>
+    </form>
+    <p id="artifact-upload-status" role="status"></p>
+    <p id="artifact-list-status" role="status">Choisir une expérience pour voir ses fichiers.</p>
+    <ul id="artifacts" class="events"></ul>
+    <button id="more-artifacts" class="secondary" type="button" hidden disabled>Voir les fichiers suivants</button>
+    <p id="artifact-download-status" role="status"></p>
+  </section>
   <section aria-labelledby="modules-title">
     <h2 id="modules-title">Modules scientifiques</h2><div class="module-grid">
       <a class="module" href="/ui/gascalc/"><strong>GasCalc</strong><span>Pression de vapeur et ébullition</span><small>Calculateur local · résultats à interpréter dans leur domaine de validité</small></a>
+      <a class="module" href="/ui/purification/"><strong>Purification</strong><span>Réaction, CCM et stratégies de séparation</span><small>Assistant local · recommandations à confirmer</small></a>
       <a class="module" href="/ui/nmr/"><strong>RMN · FID</strong><span>Traitement et intégration</span><small>Preuve technique en cours · voir le statut du module</small></a>
     </div><p class="hint">Les modules s’ouvrent séparément. Leurs résultats ne sont pas encore rattachés automatiquement à l’expérience active.</p>
   </section>

@@ -1,4 +1,5 @@
 """Run a hermetic local demo via ASGI, with fictitious data only."""
+
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -75,9 +76,15 @@ def main():
         ]
         with client:
             for method, url, payload in requests:
-                response = client.request(method, url, **({"json": payload} if payload is not None else {}))
+                response = client.request(
+                    method, url, **({"json": payload} if payload is not None else {})
+                )
                 response.raise_for_status()
-                print(json.dumps({"endpoint": url, "result": response.json()}, ensure_ascii=False))
+                print(
+                    json.dumps(
+                        {"endpoint": url, "result": response.json()}, ensure_ascii=False
+                    )
+                )
 
 
 if __name__ == "__main__":
