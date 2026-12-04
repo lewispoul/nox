@@ -1,4 +1,5 @@
 import json
+import math
 import re
 import shlex
 import subprocess
@@ -36,6 +37,7 @@ def _parse_xtbout_json(json_path: Path) -> Dict[str, float]:
     # énergie totale, plusieurs variantes possibles
     # essayer chemins connus, sinon rien
     candidates_E = [
+        ("total energy",),
         ("energy", "total"),
         ("results", "total_energy"),
         ("scf", "etot"),
@@ -54,6 +56,7 @@ def _parse_xtbout_json(json_path: Path) -> Dict[str, float]:
 
     # gap eV
     candidates_gap = [
+        ("HOMO-LUMO gap / eV",),
         ("gap",),
         ("results", "gap"),
         ("orbitals", "gap"),
@@ -85,23 +88,34 @@ def _parse_xtbout_json(json_path: Path) -> Dict[str, float]:
         except Exception:
             continue
 
+    # Current xTB JSON reports the dipole vector in atomic units.
+    dipole_au = data.get("dipole / a.u.")
+    if "dipole_D" not in scalars and isinstance(dipole_au, list):
+        try:
+            magnitude_au = math.sqrt(
+                sum(float(component) ** 2 for component in dipole_au)
+            )
+            scalars["dipole_D"] = magnitude_au * 2.541746473
+        except (TypeError, ValueError):
+            pass
+
     return scalars
 
 
 def _parse_from_text(text: str) -> Dict[str, float]:
     scalars: Dict[str, float] = {}
     # Energie totale, lignes type: "TOTAL ENERGY  -40.123456 Hartree"
-    m = re.search(r"TOTAL\s+ENERGY\s+(-?\d+\.\d+)", text, re.IGNORECASE)
-    if m:
+    matches = re.findall(r"TOTAL\s+ENERGY\s+(-?\d+\.\d+)", text, re.IGNORECASE)
+    if matches:
         try:
-            scalars["E_total_hartree"] = float(m.group(1))
+            scalars["E_total_hartree"] = float(matches[-1])
         except Exception:
             pass
     # GAP, lignes type: "HOMO-LUMO GAP  5.43 eV"
-    m = re.search(r"HOMO[-\s]?LUMO\s+GAP\s+(\d+\.\d+)", text, re.IGNORECASE)
-    if m:
+    matches = re.findall(r"HOMO[-\s]?LUMO\s+GAP\s+(\d+\.\d+)", text, re.IGNORECASE)
+    if matches:
         try:
-            scalars["gap_eV"] = float(m.group(1))
+            scalars["gap_eV"] = float(matches[-1])
         except Exception:
             pass
     # Dipôle total, lignes type: "dipole moment  total:   1.234 Debye"
@@ -208,6 +222,25 @@ def run_xtb_job(
             }
         )
 
+    output_artifacts = {
+        "xtbopt.xyz": "chemical/x-xyz",
+        "xtbopt.log": "text/plain",
+        "charges": "text/plain",
+        "wbo": "text/plain",
+        "xtbtopo.mol": "chemical/x-mdl-molfile",
+    }
+    for name, mime in output_artifacts.items():
+        artifact_path = job_dir / name
+        if artifact_path.exists() and artifact_path.is_file():
+            artifacts.append(
+                {
+                    "name": name,
+                    "path": str(artifact_path),
+                    "mime": mime,
+                    "size": artifact_path.stat().st_size,
+                }
+            )
+
     # génération Molden si demandé
     if params.get("cubes", False):
         molden_path = _maybe_generate_molden(job_dir, inp.name)
@@ -223,7 +256,9 @@ def run_xtb_job(
 
             # Generate HOMO/LUMO cube files using our cube module
             try:
-                cube_files = generate_cubes_from_molden(molden_path, job_dir, ["homo", "lumo"])
+                cube_files = generate_cubes_from_molden(
+                    molden_path, job_dir, ["homo", "lumo"]
+                )
 
                 for cube_file in cube_files:
                     if cube_file.exists():

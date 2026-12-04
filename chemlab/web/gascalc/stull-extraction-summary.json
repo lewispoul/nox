@@ -1,0 +1,23 @@
+{
+  "source": "Daniel R. Stull, Vapor Pressure of Pure Substances, organic and inorganic tables, 1947",
+  "pdf_pages": 35,
+  "table_pages": 25,
+  "table_rows": 1634,
+  "usable_rows": 1417,
+  "cells": 16204,
+  "dual_agreement_cells": 10541,
+  "notes": [
+    "OCR extraction, not human verification of every row. Raw readings retained.",
+    "No CAS inferred. Numeric disagreements and phase annotations excluded from automatic calculations.",
+    "Table I uses mmHg; Table II uses atm. Melting/critical fields preserved as raw text."
+  ],
+  "catalogue_entries": 1803,
+  "new_stull_entries": 1300,
+  "existing_entries": 503,
+  "stull_series": 1634,
+  "visually_checked_cells": 10,
+  "calculable_stull_series": 1464,
+  "source_pdf_sha256": "afb38bfcf37bfeb8821a8b332018ea1aa1945bf09ec729c143e2b90a4bd9d050",
+  "ocr_engine": "Tesseract 5.3.4, English, PSM 6; compared with existing PDF OCR layer",
+  "method": "Double OCR agreement; strict monotonicity; annotated/ambiguous cells excluded; ten ethanol cells visually checked"
+}

@@ -19,19 +19,28 @@ passlib[bcrypt]==1.7.4
 httpx==0.28.1
 
 # Task queue and background jobs
-dramatiq>=1.13.0
-redis>=4.5.0
+dramatiq==2.2.0
+redis==8.1.0
 
 # Security and cryptography
-cryptography>=41.0.0
+cryptography==50.0.0
 
 # Environment and configuration
 python-dotenv==1.1.1
-pydantic>=2.5.0
-pydantic-settings>=2.1.0
+pydantic==2.13.4
+pydantic-settings==2.15.0
 
 # Monitoring and metrics
 prometheus-client==0.22.1
+
+# Chromatography prediction
+joblib==1.5.3
+numpy==2.5.2
+openpyxl==3.1.5
+pandas==3.0.5
+rdkit==2026.3.5
+scikit-learn==1.9.0
+scipy==1.18.0
 
 # Utilities
 python-dateutil==2.9.0.post0

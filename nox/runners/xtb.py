@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 import pathlib
 import shutil
 from typing import Any, Dict
@@ -28,6 +29,17 @@ def _hermetic_result() -> Dict[str, Any]:
     }
 
 
+def _hermetic_enabled() -> bool:
+    """Return whether explicitly fake chemistry results are allowed for tests."""
+
+    return os.getenv("NOX_HERMETIC_CHEMISTRY", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
 def run_xtb_job(
     job_dir: pathlib.Path,
     xyz: str,
@@ -36,18 +48,29 @@ def run_xtb_job(
     params: Dict[str, Any],
 ) -> Dict[str, Any]:
     """
-    Execute a real XTB calculation when the binary is available, otherwise
-    short-circuit to a deterministic hermetic result for CI.
+    Execute a real XTB calculation when the binary is available.
+
+    Deterministic fake results are available only when
+    ``NOX_HERMETIC_CHEMISTRY=1`` is explicitly set for tests.
     """
 
     if shutil.which("xtb") is None:
+        if not _hermetic_enabled():
+            raise XTBNotAvailable(
+                "xTB is not installed or is not on PATH. No calculated values were "
+                "produced. Set NOX_HERMETIC_CHEMISTRY=1 only in tests that require "
+                "deterministic placeholder output."
+            )
         # Hermetic mode: return deterministic scalars and optional placeholder cubes
         job_dir.mkdir(parents=True, exist_ok=True)
         result = _hermetic_result()
 
         if params.get("cubes"):
             # Generate placeholder cube files directly for hermetic mode
-            from nox.artifacts.cubes import _create_placeholder_cubes, validate_cube_file
+            from nox.artifacts.cubes import (
+                _create_placeholder_cubes,
+                validate_cube_file,
+            )
 
             try:
                 cube_files = _create_placeholder_cubes(job_dir, ["homo", "lumo"])
@@ -76,11 +99,15 @@ def run_xtb_job(
 def run_xtb(smiles: str | None = None, infile: str | None = None) -> dict:
     """
     Backward-compatible helper used by older tests: read xtbout.json next to an
-    input file, or return a hermetic result if xtb is missing. Prefer
-    ``run_xtb_job`` for job execution.
+    input file. Prefer ``run_xtb_job`` for job execution. Deterministic fake
+    results require the explicit test-only ``NOX_HERMETIC_CHEMISTRY=1`` flag.
     """
 
     if shutil.which("xtb") is None:
+        if not _hermetic_enabled():
+            raise XTBNotAvailable(
+                "xTB is not installed or is not on PATH; no calculation was run."
+            )
         return _hermetic_result()
 
     if not infile and not smiles:

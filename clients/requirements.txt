@@ -2,7 +2,7 @@
 # Install with: pip install -r requirements.txt
 
 # Core HTTP client
-requests>=2.31.0
+requests>=2.34.2
 
 # Optional: Enhanced JSON handling
 # (built-in json module is sufficient for basic usage)

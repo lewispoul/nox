@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-import os
 import threading
 import time
 from typing import Any, Dict
 
-from .jobs_store import get_store
+from .jobs_store import get_job_redis_url, get_store
 
 
 def _normalize_remote_result(resp: Dict[str, Any]) -> Dict[str, Any]:
@@ -57,7 +56,7 @@ def echo_worker(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 def submit_job(kind: str, payload: Dict[str, Any]) -> str:
     store = get_store()
-    job = store.create()
+    job = store.create(kind=kind)
     job_id = job.id
 
     # Ensure payload carries the job_id for worker/local runner
@@ -86,7 +85,9 @@ def submit_job(kind: str, payload: Dict[str, Any]) -> str:
             # If runner returned a returncode, treat non-success as failure
             if isinstance(result, dict) and "returncode" in result:
                 rc = result.get("returncode")
-                has_energy = result.get("scalars", {}).get("E_total_hartree") is not None
+                has_energy = (
+                    result.get("scalars", {}).get("E_total_hartree") is not None
+                )
                 success = (rc == 0) or (rc == 2 and has_energy)
                 if not success:
                     store.set_state(
@@ -102,46 +103,24 @@ def submit_job(kind: str, payload: Dict[str, Any]) -> str:
         except Exception as e:  # noqa: BLE001
             store.set_state(job_id, "failed", error=str(e))
 
-    # Check Redis URL dynamically to support test monkeypatching
-    redis_url = os.getenv("REDIS_URL")
-
-    # Allow explicit env override for local mode (used by tests)
-    jfl_env = os.getenv("JOBS_FORCE_LOCAL")
-    if jfl_env is not None and jfl_env.lower() in ("1", "true", "yes"):
-        redis_url = None
-    else:
-        # Prefer local mode when settings request it (explicit config)
-        try:
-            from api.services.settings import settings
-
-            if getattr(settings, "jobs_force_local", False):
-                redis_url = None
-        except Exception:
-            # If settings import fails or has no attribute, ignore
-            pass
-
-    if redis_url:
-        # Publish to Dramatiq actor; worker will update Redis-backed store
-        # We import inside to avoid dramatiq dep at import time in CI
-        from workers.jobs_worker import enqueue_job
-
-        # Dispatch send in background to avoid synchronous execution when
-        # using a stub broker which may run actors immediately. This keeps
-        # POST semantics predictable (queued) for tests that inspect state
-        # immediately after submission.
-        def _send_or_fallback():
+    if get_job_redis_url():
+        # Never move a broker job to the API host after an enqueue failure:
+        # delivery may be ambiguous and a fallback can duplicate execution.
+        def _send():
             try:
+                from workers.jobs_worker import enqueue_job
+
                 enqueue_job.send(job_id, kind, payload)
             except Exception:  # noqa: BLE001
                 import logging
 
                 logging.getLogger(__name__).exception(
-                    "enqueue_job.send failed; falling back to local execution",
+                    "Job dispatch failed; local execution is disabled",
                     extra={"job_id": job_id, "kind": kind},
                 )
-                _run_local()
+                store.set_state(job_id, "failed", error="Job dispatch failed")
 
-        threading.Thread(target=_send_or_fallback, daemon=True).start()
+        threading.Thread(target=_send, daemon=True).start()
         return job_id
 
     # Local thread mode for CI or dev without Redis

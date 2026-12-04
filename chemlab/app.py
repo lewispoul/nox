@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 
 from chemlab.artifacts import (
     ArtifactStore,
@@ -34,6 +34,7 @@ def create_app(
     literature_path=None,
     artifact_root=None,
     artifact_limit=None,
+    stull_pdf_path=None,
 ):
     token = token or os.environ.get("CHEMLAB_TOKEN")
     if not token or len(token) < 24:
@@ -99,6 +100,18 @@ def create_app(
     # The shell contains no data or credentials. API routes retain the common
     # Bearer dependency; StaticFiles is deliberately mounted outside that layer.
     web_path = Path(__file__).parent / "web"
+    selected_stull = stull_pdf_path or os.environ.get("CHEMLAB_STULL_PDF")
+    if selected_stull:
+        stull_reference = Path(selected_stull).resolve()
+        if not stull_reference.is_file():
+            raise RuntimeError("Configured Stull PDF was not found")
+
+        async def serve_stull_reference(request):
+            return FileResponse(stull_reference, media_type="application/pdf")
+
+        # Like the GasCalc shell, this explicitly configured reference is local
+        # static content; it does not expose arbitrary paths from requests.
+        app.add_route("/ui/gascalc/stull-source.pdf", serve_stull_reference)
     if web_path.is_dir():
         app.mount("/ui", StaticFiles(directory=web_path, html=True), name="ui")
 

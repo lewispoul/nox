@@ -1,4 +1,10 @@
-PiNox deploy artifacts
+PiNox deploy artifacts (legacy)
+
+> **Deprecated:** These Conda/Pi deployment instructions and `/home/lppou` paths
+> are retained only as historical PiNoX notes. Use
+> [`scripts/run_local.sh`](../scripts/run_local.sh) and
+> [`docs/RUNTIME_LOCAL.md`](../docs/RUNTIME_LOCAL.md) for the current Linux/WSL
+> local runtime.
 
 Files included:
 - `nox.service` - systemd unit template (copy to `/etc/systemd/system/nox.service` and enable)
@@ -35,7 +41,3 @@ sudo systemctl enable --now nox.service
 ./deploy/verify_env.sh
 sudo ./deploy/verify_service.sh
 ```
-
-Notes:
-- `run_nox.sh` is the intended ExecStart and already activates `nox-env`. Ensure it is executable: `chmod +x run_nox.sh deploy/verify_*.sh`
-- If you prefer the python binary directly in ExecStart, change the unit to point at `/home/lppou/miniconda3/envs/nox-env/bin/python -m nox`.

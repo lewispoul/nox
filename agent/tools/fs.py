@@ -8,6 +8,18 @@ from typing import Any, Dict
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+TREE_EXCLUDES = {
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    ".venv-linux",
+    "__pycache__",
+    "build",
+    "dist",
+    "node_modules",
+}
 
 
 def read(path: str) -> str:
@@ -28,8 +40,11 @@ def list_tree(base: str = ".", max_depth: int = 3) -> str:
     out = []
     for root, dirs, files in os.walk(base_path):
         depth = len(pathlib.Path(root).relative_to(base_path).parts)
-        if depth > max_depth:
-            continue
+        dirs[:] = sorted(
+            directory for directory in dirs if directory not in TREE_EXCLUDES
+        )
+        if depth >= max_depth:
+            dirs[:] = []
         rel_root = str(pathlib.Path(root).relative_to(ROOT))
         out.append(rel_root + "/")
         for name in sorted(files):

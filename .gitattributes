@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.joblib binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.pdf binary
+
+# Keep the large historical catalogue serialization stable for review.
+/chemlab/web/gascalc/data.json -text

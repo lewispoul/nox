@@ -1,0 +1,18 @@
+# Minimal API/job runtime, pinned from the validated Python 3.12 WSL environment.
+# Chromatography is disabled by scripts/local_runtime.py; use full requirements for it.
+annotated-types==0.8.0
+anyio==4.14.2
+click==8.4.2
+dramatiq==2.2.0
+fastapi==0.116.1
+h11==0.16.0
+idna==3.19
+pydantic==2.13.4
+pydantic_core==2.46.4
+pydantic-settings==2.15.0
+python-dotenv==1.1.1
+redis==8.1.0
+starlette==0.47.3
+typing_extensions==4.16.0
+typing-inspection==0.4.4
+uvicorn==0.35.0

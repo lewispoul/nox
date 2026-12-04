@@ -1,0 +1,227 @@
+.libraryPage {
+  padding: 55px 5vw 80px;
+}
+.libraryHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+.libraryHead h1 {
+  font:
+    clamp(48px, 6vw, 78px)/0.95 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0;
+}
+.libraryHead > div:first-child > p:last-child {
+  color: var(--muted);
+  max-width: 700px;
+  line-height: 1.55;
+}
+.projectCreator {
+  display: flex;
+  gap: 8px;
+}
+.projectCreator input,
+.importControls input,
+.importControls select {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 12px;
+}
+.libraryGrid {
+  display: grid;
+  grid-template-columns: 220px minmax(360px, 1fr) minmax(300px, 0.9fr);
+  gap: 14px;
+  align-items: start;
+}
+.projectRail,
+.importPanel,
+.moleculeCatalog,
+.moleculeDetail {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 24px;
+}
+.projectRail {
+  display: grid;
+  gap: 7px;
+}
+.projectRail > span {
+  font-size: 9px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.projectRail button,
+.moleculeList button {
+  border: 1px solid var(--line);
+  background: #f7f8f3;
+  padding: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.projectRail button.selected,
+.moleculeList button.selected {
+  border-left: 5px solid var(--acid);
+}
+.projectRail button b,
+.projectRail button small {
+  display: block;
+}
+.projectRail button small {
+  color: var(--muted);
+  margin-top: 4px;
+}
+.importPanel {
+  grid-column: 2 / -1;
+}
+.importControls {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 8px;
+}
+.fileButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.fileButton input {
+  display: none;
+}
+.importPanel textarea {
+  width: 100%;
+  min-height: 180px;
+  margin: 10px 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: #f8f9f5;
+  font:
+    11px/1.5 Consolas,
+    monospace;
+}
+.libraryMessage {
+  background: #e8f2ed;
+  border: 1px solid #afccbd;
+  padding: 11px;
+}
+.moleculeList {
+  display: grid;
+  gap: 7px;
+  max-height: 540px;
+  overflow: auto;
+}
+.moleculeList button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.moleculeList button span,
+.moleculeList button b,
+.moleculeList button small {
+  display: block;
+  min-width: 0;
+}
+.moleculeList button small {
+  color: var(--muted);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 5px;
+  font-family: Consolas, monospace;
+}
+.moleculeList button i {
+  font-style: normal;
+  color: var(--acid);
+}
+.moleculeViewerShell {
+  position: relative;
+}
+.moleculeViewerCanvas {
+  width: 100%;
+  height: 370px;
+  border: 1px solid var(--line);
+  position: relative;
+}
+.moleculeViewerShell > small {
+  display: block;
+  color: var(--muted);
+  margin-top: 7px;
+}
+.viewerLabel {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, 0.88);
+  font-size: 9px;
+}
+.moleculeFacts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.moleculeFacts div {
+  background: #f2f4ef;
+  padding: 11px;
+}
+.moleculeFacts dt {
+  color: var(--muted);
+  font-size: 9px;
+}
+.moleculeFacts dd {
+  margin: 4px 0 0;
+}
+.smilesRecord {
+  display: block;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  background: var(--ink);
+  color: white;
+}
+.textButton {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (max-width: 1050px) {
+  .libraryGrid {
+    grid-template-columns: 190px 1fr;
+  }
+  .importPanel {
+    grid-column: 2;
+  }
+  .moleculeDetail {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 700px) {
+  .libraryPage {
+    padding: 35px 16px 60px;
+  }
+  .libraryHead,
+  .projectCreator {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .libraryGrid {
+    grid-template-columns: 1fr;
+  }
+  .importPanel,
+  .moleculeDetail {
+    grid-column: auto;
+  }
+  .importControls {
+    grid-template-columns: 1fr;
+  }
+  .moleculeFacts {
+    grid-template-columns: 1fr;
+  }
+}

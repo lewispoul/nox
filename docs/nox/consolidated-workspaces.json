@@ -1,0 +1,86 @@
+[
+  {
+    "name": "pilot",
+    "old": "C:\\Users\\pouli\\source\\nox-pilot-fix",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\pilot",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "junction"
+  },
+  {
+    "name": "artifacts",
+    "old": "C:\\Users\\pouli\\source\\nox-artifacts",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\artifacts",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "junction"
+  },
+  {
+    "name": "graphify",
+    "old": "C:\\Users\\pouli\\source\\nox-graphify",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\graphify",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "junction"
+  },
+  {
+    "name": "windows-old",
+    "old": "C:\\Dev\\wsl-dev\\repos\\nox",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\windows-old",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "junction"
+  },
+  {
+    "name": "hub",
+    "old": "C:\\Users\\pouli\\.codex\\.chatgpt-projects\\g-p-689cc6b97dcc8191bb9808124a9e7e8a\\nox",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\hub",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "junction"
+  },
+  {
+    "name": "orca-main",
+    "old": "C:\\Users\\pouli\\orca\\projects\\nox",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\orca-main",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "retired-pointer"
+  },
+  {
+    "name": "orca-brittlestar",
+    "old": "C:\\Users\\pouli\\orca\\workspaces\\nox\\brittlestar",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\orca-brittlestar",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "ready-for-junction"
+  },
+  {
+    "name": "orca-prewarm",
+    "old": "C:\\Users\\pouli\\orca\\projects\\copilot-worktrees\\nox\\copilot-prewarm-expert-chainsaw",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\orca-prewarm",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "ready-for-junction"
+  },
+  {
+    "name": "orca-disco",
+    "old": "C:\\Users\\pouli\\orca\\projects\\copilot-worktrees\\nox\\lewispoul-effective-disco",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\orca-disco",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "retired-pointer"
+  },
+  {
+    "name": "openclaw-windows-stub",
+    "old": "C:\\Users\\pouli\\.openclaw\\shared-projects\\nox",
+    "backup": "C:\\Users\\pouli\\source\\nox-checkout-backups-20261125\\openclaw-windows-stub",
+    "canonical": "C:\\Users\\pouli\\source\\nox",
+    "state": "ready-for-junction"
+  },
+  {
+    "name": "wsl",
+    "old": "/home/pouli/dev/repos/nox",
+    "backup": "/home/pouli/nox-checkout-backups-20261125/wsl",
+    "canonical": "/mnt/c/Users/pouli/source/nox",
+    "state": "symlink"
+  },
+  {
+    "name": "openclaw-shared",
+    "old": "/home/pouli/openclaw-shared/nox",
+    "backup": "/home/pouli/nox-checkout-backups-20261125/openclaw-shared",
+    "canonical": "/mnt/c/Users/pouli/source/nox",
+    "state": "symlink"
+  }
+]

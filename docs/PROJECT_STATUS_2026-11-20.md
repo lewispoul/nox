@@ -3,6 +3,10 @@
 Lot `codex/experiment-artifacts-20261120` sur #115 : stockage/API artefacts
 implémentés; 58 tests pilote locaux passent. [Contrat](../chemlab/ARTIFACTS.md).
 Interface de fichiers et sauvegarde GasCalc restent à réaliser.
+Graphify est proposé sur `codex/graphify-integration-20261120`, basé sur #115 :
+outil de navigation de code local facultatif avec build/requête/export HTML,
+exclusions et CI Windows/Linux. Voir [le guide](dev/GRAPHIFY.md).
+Les dépendances applicatives restent séparées et le graphe généré n'est pas publié.
 
 Le pilote laboratoire assemblé est sur `codex/chemlab-local-foundation` (#101),
 distinct de `main`. Le premier lot et GasCalc sont intégrés à cette branche.

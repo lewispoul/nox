@@ -42,13 +42,11 @@
 ## 🔧 Development & Operations
 
 ```
-├── Makefile                     # ✅ Complete dev workflow automation
-├── scripts/                     # ✅ Production-ready operation scripts
-│   ├── dev.sh                  # ✅ Main development workflow script
-│   ├── start_api_bg.sh         # Background API server management
-│   ├── stop_api_bg.sh          # Graceful API server shutdown
-│   ├── start_worker_bg.sh      # Background worker management
-│   └── stop_worker_bg.sh       # Graceful worker shutdown
+├── Makefile                     # Local run/test command shortcuts
+├── scripts/
+│   ├── run_local.sh            # ✅ Current Python 3.12 local entry point
+│   ├── local_runtime.py        # API, worker, and smoke-test launcher
+│   └── dev.sh                  # Temporary API wrapper for focused commands
 ├── docs/
 │   ├── dev/                    # ✅ Developer documentation
 │   │   ├── DEV-WORKFLOW.md     # Complete development guide
